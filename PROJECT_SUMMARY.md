@@ -77,7 +77,7 @@ What the numbers show:
 
 ## 5. Side studies
 
-- **Class imbalance.** The genres are very uneven (Rock 5,681 training tracks, Easy Listening 13). I tested
+- **Class imbalance.** The genres are very uneven (Rock 5,677 training tracks, Easy Listening 13). I tested
   other loss weightings, class-balanced sampling and post-hoc prior correction across 5 seeds each. None
   beat the original recipe on validation, so it was kept. Details: `reports/imbalance_and_uncertainty.md`.
 - **Rare genres.** Blues, Easy Listening and Soul-RnB stay near zero F1 for every model (AST gets 0.16 on

@@ -37,11 +37,11 @@ Honest reading of the numbers:
   schedule seems to suit this setup. Fine-tuning all layers also made no measurable difference to freezing 8
   (−0.003, 95% CI −0.017 to 0.012).
 - Blues, Easy Listening and Soul-RnB are essentially not learned by the CNN and MERT (F1 0.00-0.18); AST reaches
-  0.17-0.18 on Blues, but Easy Listening stays at 0.00 for every model (6 test tracks).
+  about 0.16 on Blues (three-seed mean), but Easy Listening stays at 0.00 for every model (6 test tracks).
   The explanations for the errors were tested ([reports/error_analysis_tests.md](reports/error_analysis_tests.md)):
   scarcity matters, but genres with plenty of data (Instrumental vs Folk) also overlap, and both models make the
   same mistakes; label ambiguity itself cannot be tested because FMA-medium keeps only single-genre tracks.
-  Training counts are 58, 13 and 94 tracks against 5,681 for Rock. Alternative loss weights, class-balanced
+  Training counts are 58, 13 and 94 tracks against 5,677 for Rock. Alternative loss weights, class-balanced
   sampling and post-hoc prior correction did not improve validation macro-F1
   (details: [reports/imbalance_and_uncertainty.md](reports/imbalance_and_uncertainty.md)).
 - Validation macro-F1 is optimistic for MERT (0.542 val vs 0.496 test) because configurations and epochs were

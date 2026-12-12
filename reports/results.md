@@ -118,7 +118,7 @@ Listening stay at 0.00 F1 for both models; Soul-RnB reaches 0.18 for MERT (mean 
 **Where the models fail, and likely reasons.** The explanations below were written first; they are tested in the section after this list.
 
 1. **Rare genres are essentially not learned.** Blues (8 test tracks), Easy Listening (6) and Soul-RnB
-   (42) score 0.00-0.08 F1 for both models. Training counts are 58, 13 and 94 tracks vs 5,681 for Rock,
+   (42) score 0.00-0.08 F1 for both models. Training counts are 58, 13 and 94 tracks vs 5,677 for Rock,
    so even 1/sqrt(frequency) class weights are not enough. Soul-RnB is sent to Rock in 28 of 42 cases
    (both models), Blues to Rock (CNN) or Experimental (MERT), and Easy Listening to Classical or
    Instrumental. These genres also share instrumentation with the majority classes, and FMA's top-level

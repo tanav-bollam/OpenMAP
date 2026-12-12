@@ -93,8 +93,8 @@ the top three genres, the confidence for each, and the spectrogram. It started a
 through several fixes: microphone recordings failing without ffmpeg, a Windows upload bug in Gradio, a
 "No microphone found" message caused by browser permissions, and a startup that looked frozen. In the end it
 was replaced by a custom page (`app/web/index.html`) served by a small FastAPI server (`app/demo.py`).
-The page opens immediately and the model loads in the background. The old Gradio version is kept as
-`app/demo_gradio.py`.
+The page opens immediately and the model loads in the background. The old Gradio version is kept
+only in the GitHub repository (`app/demo_gradio.py`), not in the source ZIP.
 
 To run it: double-click `run_demo.bat`, or `.\.venv\Scripts\python app\demo.py`, then open
 `http://127.0.0.1:7860`.

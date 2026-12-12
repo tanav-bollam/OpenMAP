@@ -1,7 +1,7 @@
 """Music Genre Classifier web demo: upload or record a clip, see the top-3 genres and the mel-spectrogram.
 
 The page is app/web/index.html (plain HTML/JS); this file serves it with FastAPI and runs the model.
-The previous Gradio version is kept as app/demo_gradio.py.
+An earlier Gradio version exists only in the GitHub repository (not in the source ZIP).
 
     python app/demo.py                       # uses the run with the best test macro-F1
     python app/demo.py --run outputs/cnn     # force a run (cnn or mert)

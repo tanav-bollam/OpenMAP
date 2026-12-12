@@ -75,6 +75,7 @@ python src/train.py --config configs/cnn.yaml             # Model A, ~75 min
 python src/extract_mert.py --config configs/mert.yaml     # ~30 min, resumable
 python src/train.py --config configs/mert.yaml            # Model C, ~1 min
 python src/evaluate.py outputs/cnn outputs/mert --umap    # writes reports/results.md (overwrites it!)
+bash scripts/run_cnn_seeds.sh                             # CNN seeds 1-3 (~80-95 min each)
 
 # Model B (AST): ~25 min/epoch with 8 layers frozen, ~40 min/epoch fully trainable (heat-throttled laptop GPU)
 python src/train.py --config configs/ast.yaml              # reduced: freeze_layers 8, 3 epochs, all training data
@@ -91,6 +92,30 @@ python app/demo.py                                        # Music Genre Classifi
 ```
 
 `bash scripts/run_overnight.sh` chains everything after the data is unzipped. Every step is resumable.
+
+### Checking the reported numbers without retraining
+
+The source ZIP includes the small result files of every run in `outputs/<run>/` (`summary.json`,
+`eval_test.json`, `eval_validation.json`, `metrics.csv`, classification reports, confusion matrices and
+`probs_test.npz` / `probs_validation.npz`, the per-track predicted probabilities), plus the small files
+the analysis needs from `data/` (`splits_medium.csv`, `genres_medium.json`, `mel_stats_medium.json`,
+`bad_tracks.txt`, `track_tags.csv`). Model checkpoints (`best.pt`, about 330 MB for each AST run), the audio,
+the caches and the MERT embeddings are not included. Seed means, paired bootstrap intervals and the
+imbalance-sweep tables can be recomputed from the saved predictions alone:
+
+```bash
+python src/analyze_sweep.py --stage final     # -> reports/imbalance_and_uncertainty.md
+```
+
+`src/error_analysis.py` additionally needs the MERT embeddings (`data/embeddings_all.npy`, 1 GB) and the FMA
+metadata, so it requires the extraction step from the list above.
+
+### Final report figures
+
+`final_report/make_figures.py` (data figures and `numbers.json`), `final_report/diagrams.py` (pipeline and
+architecture diagrams) and `final_report/build.py` (HTML to PDF) rebuild the course report from the saved
+results. They need the full `outputs/` and `data/` produced by the steps above (the UMAP figures also need the
+trained checkpoints and the MERT embeddings), so they are not runnable from the source ZIP alone.
 
 ## Design notes
 
@@ -138,7 +163,7 @@ See [PROJECT_SUMMARY.md](PROJECT_SUMMARY.md) for the whole project in one page.
 
 ```
 configs/  cnn.yaml mert.yaml ast.yaml                 src/  data, models, train, evaluate, extract_mert
-app/demo.py  web demo (app/web/index.html); demo_gradio.py = old Gradio version                            reports/results.md  comparison + error analysis
+app/demo.py  web demo (app/web/index.html)             reports/results.md  comparison + error analysis
 scripts/run_overnight.sh  end-to-end chain             data/ outputs/ logs/  (gitignored)
 ```
 

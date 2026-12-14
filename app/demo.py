@@ -49,7 +49,8 @@ def pick_run() -> Path:
             if f1 > best_f1:
                 best, best_f1 = d, f1
     if best is None:
-        raise SystemExit("No evaluated run found: run src/evaluate.py first, or pass --run outputs/<name>")
+        raise SystemExit("No trained model found: the demo needs outputs/<run>/best.pt together with "
+                         "outputs/<run>/eval_test.json. Train a model (see the README) or pass --run outputs/<name>.")
     return best
 
 

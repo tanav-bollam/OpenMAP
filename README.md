@@ -99,8 +99,8 @@ The source ZIP includes the small result files of every run in `outputs/<run>/` 
 `eval_test.json`, `eval_validation.json`, `metrics.csv`, classification reports, confusion matrices and
 `probs_test.npz` / `probs_validation.npz`, the per-track predicted probabilities), plus the small files
 the analysis needs from `data/` (`splits_medium.csv`, `genres_medium.json`, `mel_stats_medium.json`,
-`bad_tracks.txt`, `track_tags.csv`). Model checkpoints (`best.pt`, about 330 MB for each AST run), the audio,
-the caches and the MERT embeddings are not included. Seed means, paired bootstrap intervals and the
+`bad_tracks.txt`, `track_tags.csv`). The checkpoints of the other runs (`best.pt`, about 330 MB for each AST
+run), the audio, the caches and the MERT embeddings are not included. Seed means, paired bootstrap intervals and the
 imbalance-sweep tables can be recomputed from the saved predictions alone:
 
 ```bash
@@ -109,6 +109,16 @@ python src/analyze_sweep.py --stage final     # -> reports/imbalance_and_uncerta
 
 `src/error_analysis.py` additionally needs the MERT embeddings (`data/embeddings_all.npy`, 1 GB) and the FMA
 metadata, so it requires the extraction step from the list above.
+
+### Running the demo from the submission ZIP
+
+The submission ZIP also contains the trained checkpoints of the three main models (the seed-42 runs
+`outputs/ast/best.pt`, `outputs/cnn/best.pt` and `outputs/mert/best.pt`, about 350 MB in total), so the demo
+runs without any training: install `requirements.txt`, then `python app/demo.py`. It picks the model with the
+best test macro-F1 (AST). On the first start, the AST demo downloads the pretrained AST model
+(`MIT/ast-finetuned-audioset-10-10-0.4593`) from Hugging Face, so it needs an internet connection once. The
+GitHub repository does not contain any checkpoints because of their size; there, the demo needs a model
+trained with the steps above.
 
 ### Final report figures
 

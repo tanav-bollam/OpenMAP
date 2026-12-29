@@ -1,0 +1,291 @@
+<div class="title">From Scratch or Pretrained?<br>Music Genre Recognition on FMA-Medium</div>
+
+<div class="author"><b>Tanav Bollam</b><br>Deep Learning, Final Project Report<br>December 2026</div>
+
+<div class="abstract-h">Abstract</div>
+<p class="abstract">Predicting the genre of a recording from its audio is a long-standing problem in music information retrieval, made difficult by overlapping categories, noisy labels and severe class imbalance. In this project I ask how much pretraining helps on this task when the only hardware available is a laptop with a 6&nbsp;GB GPU. I compare three approaches on the 16-genre FMA-medium dataset using its official artist-separated split: (A) a 5-million-parameter convolutional network trained from scratch on log-mel spectrograms, (B) an Audio Spectrogram Transformer (AST) pretrained on AudioSet and partially fine-tuned, and (C) a small classifier on embeddings from the frozen music model MERT-v1-95M. On 2,572 test tracks the fine-tuned AST is best (70.5% accuracy, 0.533 macro-F1), followed by MERT (68.3%, 0.496) and the CNN (67.3%, 0.465), averaged over three to five training seeds. Paired bootstrap intervals show that both gaps in macro-F1 exclude zero. Several things that might be expected to help did not: unfreezing all AST layers, training it for more epochs, and five alternative treatments of class imbalance. Three of the four genres with fewer than 100 training tracks remain almost unrecognised by every model. Tests on the errors suggest that data scarcity explains part of the difficulty, but that some genre pairs overlap even when data is plentiful. I also built a web application that classifies uploaded or recorded audio.</p>
+<p class="keywords"><b><i>Keywords</i></b> &nbsp;music information retrieval · genre classification · transfer learning · audio spectrogram transformer · class imbalance</p>
+
+<h2 id="sec:intro">Introduction</h2>
+
+<h3 id="sec:problem">Problem</h3>
+<p>Given a short audio clip of up to 30 seconds, the task is to predict which of 16 top-level genres it belongs to, and to report a probability for each so that a user can see the most likely alternatives. Formally, for a waveform <i>x</i> I learn a function that returns a distribution <i>p</i>(<i>c</i> | <i>x</i>) over the genre set, and take the most probable class as the prediction. The input is raw audio only: no title, artist name or other metadata is used.</p>
+
+<h3 id="sec:motivation">Motivation</h3>
+<p>Streaming services, radio archives, sample libraries and personal collections all need to organise audio that often arrives with missing or inconsistent tags. Listening to and labelling every file by hand does not scale. An automatic classifier can propose labels, support search and filtering, and give a recommender something to work with for a brand-new track that nobody has listened to yet.</p>
+<p>It is also a good test bed for a question that matters across deep learning: when labelled data and compute are both limited, should one train a model from scratch or start from a pretrained one? And if starting from a pretrained one, is it better to freeze it and train a small head, or to fine-tune it? Genre recognition lets me compare all three strategies under the same conditions, on a data distribution that is realistically messy: the largest class in my training set has more than 400 times as many examples as the smallest.</p>
+
+<h3 id="sec:contrib">What this project does</h3>
+<ul>
+<li>A reproducible pipeline that decodes 25,000 MP3 files once and caches everything the three models need.</li>
+<li>A controlled comparison of a from-scratch CNN, frozen MERT embeddings and a fine-tuned AST on one official test split, with several training seeds and bootstrap confidence intervals.</li>
+<li>Experiments on class imbalance, on how much of AST to unfreeze, and on how long to train it.</li>
+<li>An error analysis in which explanations for the failures are written as testable hypotheses and then checked.</li>
+<li>A working web application, and a discussion of what a model at this accuracy is and is not useful for.</li>
+</ul>
+
+<h2 id="sec:related">Background and Related Work</h2>
+<p><b>Genre recognition.</b> Early work computed hand-designed descriptors of timbre, rhythm and pitch and fed them to statistical classifiers @cite{tzanetakis}. Later systems replaced these features with convolutional and recurrent networks that learn directly from time–frequency representations @cite{crnn}. Evaluation has been a recurring problem. The widely used GTZAN collection contains repeated, mislabelled and distorted excerpts @cite{gtzan}, which is one reason I use the larger Free Music Archive (FMA) dataset @cite{fma}, and do not report any GTZAN numbers.</p>
+<p><b>Spectrogram transformers.</b> The transformer @cite{transformer} was carried from language to images by the Vision Transformer, which splits an image into patches and treats them as a sequence @cite{vit}. AST applies the same idea to audio spectrograms without any convolutional backbone, starting from weights pretrained on images @cite{deit} and then on AudioSet @cite{audioset}, a collection of about two million labelled 10-second clips @cite{ast}.</p>
+<p><b>Self-supervised music models.</b> MERT is a transformer trained on large amounts of unlabelled music, using teacher models to supply acoustic and musical prediction targets @cite{mert}. Its hidden states can be reused as general-purpose music features. The practical attraction is that features need to be extracted only once, after which a classifier trains in a few minutes.</p>
+
+<h2 id="sec:data">Data</h2>
+
+<h3 id="sec:dataset">FMA-medium and its official split</h3>
+<p>FMA is a collection of Creative Commons music with 106,574 tracks and rich metadata @cite{fma}. I use the <i>medium</i> subset: 25,000 clips of 30 seconds, each with exactly one of 16 top-level genres. I follow the official training, validation and test split, which keeps all tracks by one artist on the same side. This matters: with a random split a model could recognise an artist or a recording setup and appear to recognise the genre.</p>
+<p>One implementation detail deserves mention. The subset column of the metadata is a string, so selecting it with a comparison such as <code>subset &lt;= 'medium'</code> silently includes the much larger <i>large</i> subset. I select the rows whose subset is <i>small</i> or <i>medium</i> explicitly, which yields exactly 25,000 tracks. Twenty files were missing or could not be decoded; they are logged and excluded everywhere, leaving 24,980 tracks: 19,904 for training, 2,504 for validation and 2,572 for testing.</p>
+
+<h3 id="sec:imbalance">Class imbalance</h3>
+<p>The genre distribution is very uneven (Figure&nbsp;@ref{fig:counts}). Rock has 5,677 training tracks and Electronic 5,048, while Soul-RnB and Spoken have 94 each, Blues 58, and Easy Listening only 13. The test set is similarly skewed: Easy Listening has 6 test tracks and Blues 8. A model that always answers “Rock” would already reach 27.6% accuracy while having a macro-F1 of only 0.027, which is why accuracy alone is a misleading measure here.</p>
+
+<figure id="fig:counts"><img src="figures/class_counts.svg" style="width:88%"><figcaption>Training tracks per genre after removing unreadable files. The horizontal axis is logarithmic.</figcaption></figure>
+
+<h3 id="sec:repr">What the models see</h3>
+<p>Figure&nbsp;@ref{fig:specs} shows log-mel spectrograms of test tracks from six genres. Time runs horizontally and frequency (on the perceptually motivated mel scale) vertically, with brightness giving energy. Some differences are visible by eye, such as the clear horizontal note lines of the classical example or the dense, regular vertical strokes of the hip-hop one; many others are not.</p>
+
+<figure id="fig:specs"><img src="figures/spectrograms.svg" style="width:100%"><figcaption>Log-mel spectrograms of one test track from each of six genres. To avoid choosing flattering examples, each is the test track with the lowest identifier in its genre. These are single examples and should not be read as typical of a genre.</figcaption></figure>
+
+<h2 id="sec:method">Proposed Approach</h2>
+<p>All three models share one preprocessing pass, one training script, one loss function family and one evaluation procedure, so that differences in results come as far as possible from the models and their recipes. Figure&nbsp;@ref{fig:pipeline} gives the overview.</p>
+
+<figure id="fig:pipeline"><img src="figures/pipeline.svg" style="width:90%"><figcaption>The shared pipeline. Each MP3 is decoded exactly once and written to two caches; no audio is decoded inside a training loop.</figcaption></figure>
+
+<h3 id="sec:preproc">Preprocessing</h3>
+<p>Each file is decoded to mono, then padded or trimmed to 30 seconds. Two versions are cached. For the CNN I resample to 22.05&nbsp;kHz and compute a log-mel spectrogram (2048-point FFT, hop of 512 samples, 128 mel bands from 20&nbsp;Hz to 11,025&nbsp;Hz, converted to decibels), giving a 128&nbsp;×&nbsp;1292 array per track. For the other models I store the waveform at 24&nbsp;kHz, the rate MERT expects; AST’s 16&nbsp;kHz input is resampled from this cache on loading. The mean and standard deviation used to normalise spectrograms are computed on the training split only. Caching the full subset took 43 minutes and produced about 7.8&nbsp;GB of spectrograms and 34&nbsp;GB of waveforms.</p>
+
+<h3 id="sec:cnn">Model A: a convolutional network from scratch</h3>
+<p>The CNN treats a 10-second spectrogram crop (128&nbsp;×&nbsp;431) as a one-channel image. It has five blocks with 32, 64, 128, 256 and 512 channels. Each block applies two 3&nbsp;×&nbsp;3 convolutions with batch normalisation @cite{batchnorm} and ReLU activations, followed by 2&nbsp;×&nbsp;2 max pooling. The final feature maps are summarised by both average and max pooling, concatenated into a 1024-dimensional vector, and classified by a two-layer head with dropout. The network has 4.98 million parameters, all learned from the FMA training data alone.</p>
+<p>Because it learns everything from scratch, it gets the most augmentation: a random 10-second crop, a random gain of up to ±6&nbsp;dB, SpecAugment with two frequency masks of width up to 20 bands and two time masks of up to 40 frames @cite{specaug}, and mixup with α&nbsp;=&nbsp;0.2 @cite{mixup}.</p>
+
+<figure id="fig:arch"><img src="figures/architectures.svg" style="width:100%"><figcaption>The three models. The CNN learns every weight; MERT is entirely frozen and only a small head learns; AST has its last four transformer layers and a new head trained.</figcaption></figure>
+
+<h3 id="sec:mert">Model C: frozen MERT embeddings with a small head</h3>
+<p>MERT-v1-95M @cite{mert} is used purely as a feature extractor. Each track is cut into 5-second chunks, each normalised to zero mean and unit variance. For every chunk the model produces 13 hidden states (the embedding output and 12 transformer layers) of 768 dimensions. I average each over time and then over chunks, ignoring silent ones, which gives one 13&nbsp;×&nbsp;768 array per track. This is computed once for the whole dataset in half precision (about 40 minutes).</p>
+<p>It is not obvious which layer is most informative about genre, so the head learns a weighting. With <b>h</b><sub><i>l</i></sub> the pooled output of layer <i>l</i> and <i>a</i><sub><i>l</i></sub> a learned scalar, the input to the classifier is</p>
+<eq id="eq:mix">\mathbf{s} = \sum_{l=0}^{12} \alpha_l \, \mathbf{h}_l, \qquad \alpha_l = \dfrac{\exp(a_l)}{\sum_{k=0}^{12} \exp(a_k)}</eq>
+<p>followed by a 768&nbsp;→&nbsp;256 linear layer with ReLU, dropout of 0.3, and a 256&nbsp;→&nbsp;16 output layer, about 0.20 million trainable parameters in total.</p>
+
+<h3 id="sec:ast">Model B: a partially fine-tuned Audio Spectrogram Transformer</h3>
+<p>I start from the checkpoint <code>MIT/ast-finetuned-audioset-10-10-0.4593</code> @cite{ast}. Its input is a 128-band filterbank of 1024 frames (10.24&nbsp;s at 16&nbsp;kHz), normalised with AudioSet statistics. The spectrogram is cut into overlapping 16&nbsp;×&nbsp;16 patches and processed by 12 transformer layers. I replace its 527-class output layer with a new 16-class head. I compute the filterbank on the GPU inside the model and checked that it matches the reference feature extractor exactly.</p>
+<p>The full model has 86.2 million parameters, which is slow to fine-tune in full on a laptop GPU. I therefore freeze the patch embedding and the first 8 transformer layers, leaving 28.4 million parameters (33%) trainable, and use mixed precision @cite{amp} and gradient checkpointing @cite{checkpoint}. Early layers of a pretrained network tend to capture general acoustic structure, so they are the natural ones to keep fixed; Section&nbsp;@ref{sec:freeze} tests whether this costs anything. A subtlety worth recording: with early layers frozen, the default form of gradient checkpointing gives the trainable layers no gradient at all, so the “non-reentrant” variant is required. The backbone uses a learning rate of 10<sup>−5</sup> and the new head 10<sup>−3</sup>. The only augmentation is the random choice of crop.</p>
+
+<h3 id="sec:loss">Loss function and prediction</h3>
+<p>All models are trained with cross-entropy using label smoothing ε&nbsp;=&nbsp;0.1 @cite{smoothing} and class weights that grow as a class gets rarer. With <i>f<sub>c</sub></i> the number of training tracks in class <i>c</i> and <i>K</i>&nbsp;=&nbsp;16,</p>
+<eq id="eq:weights">w_c = \dfrac{f_c^{-1/2}}{\dfrac{1}{K}\sum_{k=1}^{K} f_k^{-1/2}}</eq>
+<eq id="eq:loss">\mathcal{L} = -\dfrac{1}{N}\sum_{n=1}^{N}\sum_{c=1}^{K} w_c\,\tilde{y}_{nc}\,\log p_{nc}, \qquad \tilde{y}_{nc} = (1-\epsilon)\,y_{nc} + \dfrac{\epsilon}{K}</eq>
+<p>where <i>y<sub>nc</sub></i> is the target for example <i>n</i> (a mixture of two one-hot vectors when mixup is used) and <i>p<sub>nc</sub></i> the predicted probability. The square root is a compromise: weighting fully by inverse frequency would make 13 Easy Listening tracks count as much as 5,677 Rock tracks.</p>
+<p>For the CNN and AST, a test track is covered by several windows and their probabilities are averaged,</p>
+<eq id="eq:avg">p(c \mid \mathrm{track}) = \dfrac{1}{W}\sum_{i=1}^{W} \mathrm{softmax}(\mathbf{z}_i)_c</eq>
+<p>where <b>z</b><sub><i>i</i></sub> are the logits for window <i>i</i>. The CNN uses <i>W</i>&nbsp;=&nbsp;5 windows of 10&nbsp;s and AST uses <i>W</i>&nbsp;=&nbsp;3 windows of 10.24&nbsp;s. MERT instead averages the embeddings over the whole clip before classifying.</p>
+
+<h2 id="sec:setup">Experimental Setup</h2>
+
+<h3 id="sec:hw">Hardware and software</h3>
+<p>All experiments ran on one Windows laptop with an NVIDIA RTX 3060 Laptop GPU (6&nbsp;GB) and 15&nbsp;GB of RAM, using PyTorch and the Hugging Face <code>transformers</code> library (held below version 5, under which MERT’s published code returned no hidden states). The constraints shaped the work in concrete ways: data-loading workers each cost about 0.6&nbsp;GB of RAM on Windows and had to be limited, and sustained GPU temperatures of 84–88&nbsp;°C made real AST epochs about 1.65 times slower than a short timing test predicted.</p>
+
+<h3 id="sec:hparams">Training configuration</h3>
+<p>All models use AdamW @cite{adamw} with weight decay 10<sup>−4</sup> and a one-cycle learning-rate schedule @cite{onecycle} with 10% warm-up. The checkpoint with the best validation macro-F1 is the one evaluated. Table&nbsp;@ref{tab:hparams} lists the settings and what each model costs to train.</p>
+
+<table id="tab:hparams"><caption>Training settings and approximate cost on the laptop. Times vary with GPU temperature.</caption>
+<thead><tr><th>Setting</th><th>CNN</th><th>MERT head</th><th>AST</th></tr></thead>
+<tbody>
+<tr><td>Input</td><td>10 s log-mel</td><td>13 × 768 embedding</td><td>10.24 s filterbank</td></tr>
+<tr><td>Total / trained parameters</td><td>4.98M / 4.98M</td><td>~95M frozen / 0.20M</td><td>86.2M / 28.4M</td></tr>
+<tr><td>Batch size</td><td>32</td><td>128</td><td>8</td></tr>
+<tr><td>Maximum epochs (early-stop patience)</td><td>30 (8)</td><td>60 (15)</td><td>3 (3)</td></tr>
+<tr><td>Peak learning rate</td><td>10<sup>−3</sup></td><td>10<sup>−3</sup></td><td>10<sup>−5</sup> backbone, 10<sup>−3</sup> head</td></tr>
+<tr><td>Augmentation</td><td>gain, SpecAugment, mixup</td><td>none</td><td>random crop only</td></tr>
+<tr><td>Precision</td><td>bf16</td><td>bf16 (fp16 extraction)</td><td>bf16</td></tr>
+<tr><td>Training time per run</td><td>~70–95 min</td><td>a few min (+ 40 min once)</td><td>~70 min</td></tr>
+<tr><td>Seeds</td><td>4</td><td>5</td><td>3</td></tr>
+</tbody></table>
+
+<h3 id="sec:metrics">Metrics and statistical treatment</h3>
+<p>I report top-1 accuracy, top-3 accuracy, weighted-F1 and, as the primary metric, <b>macro-F1</b>, the unweighted mean of the per-genre F1 scores,</p>
+<eq id="eq:f1">\mathrm{macro\ F1} = \dfrac{1}{K}\sum_{c=1}^{K} \dfrac{2\,\mathrm{TP}_c}{2\,\mathrm{TP}_c + \mathrm{FP}_c + \mathrm{FN}_c}</eq>
+<p>which gives a genre with 6 test tracks the same weight as one with 710. Two sources of uncertainty are handled separately. Randomness in training is measured by repeating each main configuration with different seeds and reporting mean ± standard deviation. Randomness from the particular test tracks is measured with a bootstrap @cite{bootstrap}: I resample the 2,572 test tracks with replacement 2,000 times, recompute macro-F1 (averaged over seeds) each time, and report the 2.5th and 97.5th percentiles. To compare two models I use the same resampled tracks for both and look at the distribution of their difference.</p>
+<p>Choices such as the stopping epoch and the imbalance strategy were made on the validation split only. The test split was used to report each finished run.</p>
+
+<h2 id="sec:results">Results</h2>
+
+<h3 id="sec:main">Overall comparison</h3>
+<p>Table&nbsp;@ref{tab:main} and Figure&nbsp;@ref{fig:ci} give the main results.</p>
+
+<table id="tab:main"><caption>Test-set results (2,572 tracks). Multi-seed rows give mean ± standard deviation over seeds. The interval is a 95% bootstrap interval for macro-F1 over test tracks.</caption>
+<thead><tr><th>Model</th><th>Seeds</th><th>Accuracy</th><th>Top-3</th><th>Macro-F1</th><th>95% interval</th><th>Weighted-F1</th></tr></thead>
+<tbody>
+<tr><td>Always predict Rock</td><td>–</td><td>0.276</td><td>–</td><td>0.027</td><td>–</td><td>–</td></tr>
+<tr class="sep"><td>A. CNN from scratch</td><td>4</td><td>0.673 ± 0.002</td><td>0.848 ± 0.005</td><td>0.465 ± 0.005</td><td>[0.441, 0.485]</td><td>0.654 ± 0.003</td></tr>
+<tr><td>C. MERT + head</td><td>5</td><td>0.683 ± 0.004</td><td>0.852 ± 0.007</td><td>0.496 ± 0.004</td><td>[0.471, 0.517]</td><td>0.679 ± 0.001</td></tr>
+<tr><td>B. AST, 8 layers frozen</td><td>3</td><td><b>0.705 ± 0.003</b></td><td><b>0.855 ± 0.008</b></td><td><b>0.533 ± 0.004</b></td><td>[0.503, 0.561]</td><td><b>0.699 ± 0.005</b></td></tr>
+<tr class="sep"><td>B. AST, full fine-tune</td><td>1</td><td>0.702</td><td>0.856</td><td>0.531</td><td>[0.499, 0.559]</td><td>0.695</td></tr>
+<tr><td>B. AST, 8 frozen, 10 epochs</td><td>1</td><td>0.682</td><td>0.848</td><td>0.510</td><td>[0.482, 0.533]</td><td>0.679</td></tr>
+</tbody></table>
+
+<figure id="fig:ci"><img src="figures/results_ci.svg" style="width:100%"><figcaption>(a) Test macro-F1 with 95% bootstrap intervals. (b) Paired differences on identical resamples. Black markers have intervals that exclude zero; the grey one does not. Intervals in (a) overlap even where the paired difference is clear, because the paired comparison removes the variation shared by both models.</figcaption></figure>
+
+<p>The ranking is AST, then MERT, then the CNN. The AST–MERT difference is +0.038 macro-F1 (95% interval 0.012 to 0.064) and the MERT–CNN difference is +0.031 (0.010 to 0.050). Both are several times larger than the seed-to-seed standard deviation of about 0.004–0.005, so neither is an artefact of a lucky initialisation.</p>
+<p>The margins are nevertheless modest. A CNN with no pretraining at all comes within 3.2 percentage points of AST in accuracy, and in top-3 accuracy the three models are practically tied (84.8% to 85.5%). Pretraining helps mainly with getting the first guess right and with the less common genres, which is where macro-F1 is sensitive.</p>
+
+<h3 id="sec:curves">Training behaviour</h3>
+<p>Figure&nbsp;@ref{fig:curves} shows validation scores during training. The CNN improves slowly and noisily and was still near its best at the final epoch (best epochs 26, 26, 26 and 29 of 30), so a longer schedule might have gained a little. The MERT head gets most of the way within about 15 epochs and then creeps upward (best epochs between 21 and 52 over the five seeds). After only three epochs AST is above both, which reflects how much it already knows before seeing any FMA data.</p>
+
+<figure id="fig:curves"><img src="figures/curves.svg" style="width:100%"><figcaption>(a)–(c) Validation macro-F1 by epoch; note the different vertical scales. (d) Training and validation accuracy of the 10-epoch AST run. The dashed line marks the selected checkpoint.</figcaption></figure>
+
+<p>Validation macro-F1 is consistently optimistic for the pretrained models: the MERT head averages 0.542 on validation and 0.496 on test, and AST about 0.57 against 0.53. With only a handful of validation tracks in the rarest genres, picking the best epoch partly picks up noise. This is why only test figures are used for comparisons.</p>
+
+<h3 id="sec:genres">Results by genre</h3>
+<p>The averages hide very large differences between genres (Figure&nbsp;@ref{fig:pergenre}; full precision and recall are in Table&nbsp;@ref{tab:pergenre}). Old-Time/Historic reaches 0.93–0.97 F1, probably because old recordings have an unmistakable sound quality. Classical, Rock, Electronic and Hip-Hop are all above 0.75. Pop, Instrumental and Folk stay between 0.27 and 0.41 even though each has around a thousand training tracks.</p>
+
+<figure id="fig:pergenre"><img src="figures/per_genre.svg" style="width:60%"><figcaption>Test F1 per genre, averaged over seeds. Rows are ordered by number of training tracks (in parentheses).</figcaption></figure>
+
+<p>AST has the highest F1 in 11 of the 16 genres and MERT in 4 (International, Jazz, Soul-RnB and Spoken), with Easy Listening at zero for everyone. AST’s largest gains over MERT are in Country (0.56 against 0.34), Blues (0.16 against 0.00), Pop (0.38 against 0.28) and Classical (0.88 against 0.80). The Blues figure rests on only 8 test tracks.</p>
+
+<h3 id="sec:confusions">Confusion patterns</h3>
+<p>Figure&nbsp;@ref{fig:confast} shows where AST’s errors go. The pattern is not random. Soul-RnB is predicted as Rock for 67% of its tracks; Instrumental goes to Folk for 36%; Pop is split between itself, Electronic and Rock; and 5 of the 6 Easy Listening tracks are called Instrumental. The CNN and MERT show broadly the same structure (Figure&nbsp;@ref{fig:confcm}).</p>
+
+<figure id="fig:confast"><img src="figures/confusion_ast.svg" style="width:74%"><figcaption>Row-normalised test confusion matrix for AST (seed 42). Each row sums to one; values of at least 0.05 are printed.</figcaption></figure>
+
+<figure id="fig:confcm"><img src="figures/confusion_cnn_mert.svg" style="width:100%"><figcaption>Row-normalised confusion matrices for the CNN and the MERT head (seed 42), on the same colour scale as Figure @ref{fig:confast}.</figcaption></figure>
+
+<h2 id="sec:ablations">Further Experiments</h2>
+
+<h3 id="sec:freeze">Does freezing layers cost accuracy?</h3>
+<p>I trained a second AST with every layer unfrozen. It took about 39 minutes per epoch instead of about 24, and scored 0.531 macro-F1 on test against 0.533 for the frozen configuration. The paired difference is −0.003 (95% interval −0.017 to 0.012). Over three epochs on this task there is no measurable benefit from fine-tuning the first eight layers.</p>
+
+<h3 id="sec:epochs">Does training longer help?</h3>
+<p>Three epochs is far fewer than is common, so I also trained the frozen configuration with a 10-epoch schedule and early stopping. Training accuracy climbed to 0.88 while validation accuracy stayed near 0.71 (Figure&nbsp;@ref{fig:curves}d), a clear sign of overfitting. The best checkpoint came at epoch 6 with 0.559 validation macro-F1, below all three of the 3-epoch runs (0.568–0.576), and its test macro-F1 of 0.510 is 0.024 lower (95% interval −0.046 to −0.002). This is a single run, so the careful conclusion is that I found no benefit from more epochs, not that more epochs are harmful in general. Two plausible reasons, which I did not test, are the absence of augmentation in the AST recipe and the fact that stretching the one-cycle schedule leaves the selected checkpoint partway through it.</p>
+
+<h3 id="sec:sweep">Can the class imbalance be fixed?</h3>
+<p>Using the MERT head, which is cheap to train, I compared five ways of handling imbalance with five seeds each: square-root inverse-frequency loss weights (the default), no weighting, full inverse-frequency weights, and two forms of class-balanced sampling. For each I also tried correcting the predictions afterwards by dividing the probabilities by the class prior raised to a power τ @cite{logitadj},</p>
+<eq id="eq:prior">\hat{y} = \arg\max_{c}\; \left[\, \log p_c - \tau \log \pi_c \,\right]</eq>
+<p>where π<sub><i>c</i></sub> is the training frequency of class <i>c</i>. Figure&nbsp;@ref{fig:sweep} shows the 25 combinations on the validation set.</p>
+
+<figure id="fig:sweep"><img src="figures/sweep.svg" style="width:94%"><figcaption>Validation macro-F1 of the MERT head under five imbalance strategies and five strengths of prior correction (mean ± standard deviation over five seeds).</figcaption></figure>
+
+<p>None beat the default (0.542&nbsp;±&nbsp;0.013). Square-root sampling was essentially equal (0.539&nbsp;±&nbsp;0.009), no weighting reached 0.496, and full inverse-frequency weighting collapsed to 0.341. Stronger corrections make the model predict rare genres far too often, which costs more precision than it gains in recall. For the CNN, prior correction did not help either. The lesson is that re-weighting can move a decision boundary but cannot supply information that a few dozen examples do not contain.</p>
+
+<h3 id="sec:layers">Which MERT layers matter?</h3>
+<p>The learned weights of Equation&nbsp;(@ref{eq:mix}) peak in the middle of the network (Figure&nbsp;@ref{fig:layers}): layer 6 receives 0.33, and layers 5–7 together 0.65, while the first and last layers contribute little. Using only the final layer, a common default, would likely have discarded useful information, although I did not run that comparison.</p>
+
+<figure id="fig:layers"><img src="figures/layer_weights.svg" style="width:84%"><figcaption>Learned softmax weights over MERT’s 13 hidden states (first run, seed 42).</figcaption></figure>
+
+<h2 id="sec:errors">Error Analysis</h2>
+<p>It is easy to offer a plausible story for every confusion. To discipline this, I wrote down five candidate explanations and a test for each. The tests use saved predictions and MERT embeddings of the CNN and MERT models (they were designed before AST was added), and nothing was tuned on them. Table&nbsp;@ref{tab:hyp} summarises the outcomes.</p>
+
+<table id="tab:hyp"><caption>Hypotheses about the errors and how they fared.</caption>
+<thead><tr><th>Hypothesis</th><th class="l">Test</th><th class="l">Outcome</th></tr></thead>
+<tbody>
+<tr><td>H1. Fewer training tracks mean lower F1</td><td class="l">Rank correlation between log training count and test F1 over 16 genres</td><td class="l"><b>Supported.</b> ρ = 0.58 (MERT), 0.59 (CNN), <i>p</i> &lt; 0.02</td></tr>
+<tr><td>H2. Errors name another genre the track also carries</td><td class="l">Check predictions against secondary genre tags</td><td class="l"><b>Not testable.</b> Every FMA-medium track has exactly one top-level genre</td></tr>
+<tr><td>H3. Rare-genre tracks lie among other genres</td><td class="l">Labels of the 10 nearest training tracks in MERT space</td><td class="l"><b>Consistent.</b> 0–1% same-genre neighbours for the rare genres</td></tr>
+<tr><td>H4. Confused pairs are hard to separate even with data</td><td class="l">Class-balanced linear classifier per pair, test AUC</td><td class="l"><b>Supported.</b> Mean AUC 0.81 against 0.998 for control pairs</td></tr>
+<tr><td>H5. Different models fail on the same tracks</td><td class="l">Overlap of CNN and MERT errors</td><td class="l"><b>Supported.</b> About 80% of errors are shared</td></tr>
+</tbody></table>
+
+<h3 id="sec:h1">Scarcity matters, but is not everything</h3>
+<p>The correlation in H1 is real but moderate, and Figure&nbsp;@ref{fig:scarcity} shows why. The rarest genres are indeed the worst, but several genres with about a thousand examples (Pop, Instrumental, Folk) score far below Old-Time/Historic and Classical, which have only about half as many.</p>
+
+<figure id="fig:scarcity"><img src="figures/scarcity.svg" style="width:96%"><figcaption>Test F1 against number of training tracks, per genre and model. Labels sit next to the best of the three scores.</figcaption></figure>
+
+<h3 id="sec:h34">Overlap between genres</h3>
+<p>For Soul-RnB, Blues and Easy Listening, almost none of a test track’s 10 nearest training neighbours share its genre (1.0%, 0% and 0%), compared with 72% for Classical and Hip-Hop. For H4, I trained a balanced linear classifier on MERT layer-6 embeddings for individual pairs (Table&nbsp;@ref{tab:auc}). Instrumental against Folk is hard (AUC 0.75) although both have over a thousand training tracks, which points to genuine overlap and not merely a lack of data. Pairs that sound very different are separated almost perfectly, so the method itself is not the limit.</p>
+
+<table id="tab:auc"><caption>How well pairs of genres can be separated (class-balanced logistic regression on MERT layer-6 embeddings).</caption>
+<thead><tr><th>Pair</th><th>Training tracks</th><th>Test tracks</th><th>AUC</th></tr></thead>
+<tbody>
+<tr><td>Soul-RnB vs. Rock</td><td>94 / 5,677</td><td>42 / 710</td><td>0.673</td></tr>
+<tr><td>Instrumental vs. Folk</td><td>1,044 / 1,214</td><td>174 / 152</td><td>0.751</td></tr>
+<tr><td>Pop vs. Electronic</td><td>945 / 5,048</td><td>119 / 632</td><td>0.877</td></tr>
+<tr><td>Folk vs. Rock</td><td>1,214 / 5,677</td><td>152 / 710</td><td>0.921</td></tr>
+<tr class="sep"><td>Classical vs. Hip-Hop (control)</td><td>495 / 1,752</td><td>62 / 220</td><td>0.998</td></tr>
+<tr><td>Electronic vs. Classical (control)</td><td>5,048 / 495</td><td>632 / 62</td><td>0.999</td></tr>
+</tbody></table>
+
+<h3 id="sec:h5">Two very different models make the same mistakes</h3>
+<p>Of the 836 tracks the CNN gets wrong and the 811 MERT gets wrong, 661 are the same tracks. When both are wrong, they name the <i>same</i> wrong genre 70% of the time, against 13% expected if their errors were independent. A small network trained from scratch and a large pretrained one agreeing like this suggests that much of the difficulty lies in the tracks and their labels rather than in either model. These tests cannot separate noisy labels from true acoustic similarity.</p>
+
+<h3 id="sec:umap">A view of the learned representations</h3>
+<p>Figure&nbsp;@ref{fig:umap} projects each model’s penultimate-layer features for the test tracks into two dimensions with UMAP @cite{umap}. All three separate Old-Time/Historic into its own island and form recognisable regions for Rock, Electronic and Hip-Hop, with a mixed centre where Pop, Folk, Instrumental and Experimental sit together. This matches the per-genre scores. UMAP distorts distances, so the picture is an illustration and not evidence on its own.</p>
+
+<figure id="fig:umap"><img src="figures/umap.svg" style="width:100%"><figcaption>UMAP projections of penultimate-layer features of the 2,572 test tracks (seed-42 models). The six smallest genres are shown in grey.</figcaption></figure>
+
+<h2 id="sec:demo">Demonstration System</h2>
+<p>To make the model usable by someone who does not run Python scripts, I built a web application (Figure&nbsp;@ref{fig:demo}). A user can drag in an audio file or record with the microphone, and sees the top three genres with their probabilities, the spectrogram and an audio player. A small FastAPI server runs the best model (AST) and a single HTML page provides the interface. The page opens immediately while the model loads in the background.</p>
+<p>The server analyses the first 30 seconds of a clip, pads anything shorter than 10 seconds, and averages predictions over windows with a 5-second hop. For a 30-second clip this is five windows, slightly more than the three used in the reported evaluation, so the demo’s numbers need not match the evaluation exactly. I first built the interface with Gradio, as planned, and kept that version in the repository; I replaced it to control the design and to avoid a file-upload fault I met on Windows. I did not measure accuracy on microphone recordings, where room noise and the speaker–microphone chain differ from the training data.</p>
+
+<figure id="fig:demo"><img src="figures/demo.png" style="width:52%"><figcaption>The web application classifying a Hip-Hop track from the test split. This is one example and says nothing about average accuracy.</figcaption></figure>
+
+<h2 id="sec:useful">Usefulness and Broader Impact</h2>
+
+<h3 id="sec:uses">What a 70% classifier is good for</h3>
+<p>Seven correct answers out of ten is not enough to label a catalogue unattended, but it is useful in at least two practical ways (Figure&nbsp;@ref{fig:useful}).</p>
+<p><b>Suggesting tags.</b> The true genre is among the top three guesses for about 85% of test tracks and among the top five for about 92% (AST). A person choosing from three or five suggestions works much faster than one choosing from a blank field.</p>
+<p><b>Sorting work by confidence.</b> If only predictions with probability of at least 0.5 are accepted, AST labels 46% of the test tracks with 88% accuracy; the rest can go to a human. Raising the threshold to 0.7 gives 94% accuracy on 11% of tracks. These figures were computed after the fact on the test set, as an illustration. A real deployment should choose its threshold on validation data and check each genre separately, since the confidently labelled tracks are unlikely to include the rare ones.</p>
+
+<figure id="fig:useful"><img src="figures/usefulness.svg" style="width:100%"><figcaption>(a) How often the true genre is among the top <i>k</i> predictions. (b) Trade-off between the share of tracks labelled automatically and the accuracy on them, obtained by varying a confidence threshold. Seed means.</figcaption></figure>
+
+<p>Other natural applications are search and filtering in sample or archive libraries, a content-based signal for recommending new tracks that have no listening history, and a first pass for organising a personal collection. The project is also useful as a worked, reproducible example of transfer learning on modest hardware: the MERT head trains in a few minutes once features are cached, and a partial AST fine-tune takes little more than an hour.</p>
+
+<h3 id="sec:cautions">Where it should not be used</h3>
+<p>The classifier should not be treated as an authority. It always picks one of 16 genres, even for speech, noise or a style it has never seen. It is effectively unable to recognise Easy Listening, Blues or Soul-RnB, so any automated decision based on it would systematically make those artists harder to find. The label set itself carries judgements: a single “International” category groups together very different musical traditions. Where labels affect exposure or payment, a person should make the final call.</p>
+
+<h2 id="sec:limits">Limitations</h2>
+<ul>
+<li><b>The models differ in more than architecture.</b> The CNN has strong augmentation and five evaluation windows, AST has none and three, and MERT pools the whole clip. The comparison is between three complete recipes, not three architectures in isolation.</li>
+<li><b>AST was not fully explored.</b> It was fine-tuned for 3 epochs with a small batch; the full fine-tune and 10-epoch variants are single runs.</li>
+<li><b>Rare genres.</b> With 6–42 test tracks, their individual scores are very noisy, and they weigh heavily on macro-F1. I chose not to merge or remove them, so as to keep the standard 16-class task.</li>
+<li><b>One dataset.</b> I did not test on music from any other source. FMA-medium contains only tracks with a single top-level genre, so it is probably easier and cleaner than music in the wild.</li>
+<li><b>Uncertainty is partial.</b> The bootstrap intervals describe test-set sampling and the standard deviations describe seeds; neither covers a different split or label noise. Several configurations were evaluated on the same test set.</li>
+</ul>
+<p>Table&nbsp;@ref{tab:dev} records where the work departed from my original specification, mostly because of the hardware or the time available; the reason for the change of demo framework is given in Section&nbsp;@ref{sec:demo}.</p>
+
+<table id="tab:dev"><caption>Deviations from the original project plan.</caption>
+<thead><tr><th>Item</th><th>Planned</th><th>Done</th></tr></thead>
+<tbody>
+<tr><td>CNN batch size</td><td>64</td><td>32</td></tr>
+<tr><td>CNN epochs</td><td>40–60</td><td>30</td></tr>
+<tr><td>AST batch size</td><td>16–32</td><td>8</td></tr>
+<tr><td>AST epochs</td><td>10–15</td><td>3 (plus one 10-epoch run)</td></tr>
+<tr><td>AST layers trained</td><td>all</td><td>last 4 and head (plus one full fine-tune)</td></tr>
+<tr><td>Demo framework</td><td>Gradio</td><td>Gradio first, then a custom web page</td></tr>
+</tbody></table>
+
+<h2 id="sec:conclusion">Key Findings and Conclusion</h2>
+<div class="finding"><p><b>1. Pretraining helps, by a modest but reliable margin.</b> Fine-tuned AST (0.533 macro-F1) beats frozen MERT (0.496), which beats a from-scratch CNN (0.465). Accuracy differs by only about three points between the best and worst.</p></div>
+<div class="finding"><p><b>2. Fine-tuning a general model beat freezing a specialised one.</b> A partially fine-tuned general-audio model outperformed a frozen music-specific one. This does not show that AST is better than MERT in general, because MERT was never fine-tuned.</p></div>
+<div class="finding"><p><b>3. More was not better for AST.</b> Unfreezing all layers made no measurable difference, and 10 epochs overfit and scored lower than 3.</p></div>
+<div class="finding"><p><b>4. Re-weighting does not rescue tiny classes.</b> No loss weighting, sampling scheme or prior correction beat the simple default.</p></div>
+<div class="finding"><p><b>5. The data limits all three models.</b> They make largely the same mistakes; rare genres lack examples, and some common ones overlap with their neighbours.</p></div>
+<p>For a practitioner with limited hardware, my results suggest starting with frozen pretrained features, which are nearly free to try, then fine-tuning the last layers of a pretrained model if the extra few points matter. Effort beyond that is probably better spent on the data than on the network.</p>
+<p><b>Future work.</b> The most promising directions I see are adding augmentation to the AST recipe and revisiting longer training; fine-tuning the upper layers of MERT; combining models, although their shared errors limit what this can gain; using FMA’s finer sub-genre labels or collecting more data for rare genres; treating genre as a multi-label problem; and calibrating the probabilities before relying on confidence thresholds.</p>
+
+<h2 class="nonum">Code Availability and Acknowledgments</h2>
+<p>The code, configurations and result reports are available at <a href="https://github.com/tanav-bollam/OpenMAP"><code>github.com/tanav-bollam/OpenMAP</code></a>. Audio, caches and trained weights are not redistributed. I thank the creators of FMA and the authors who released the AST and MERT checkpoints.</p>
+
+<h2 class="nonum">References</h2>
+{{REFERENCES}}
+
+<h2 class="appendix pagebreak" id="app:genres">Per-Genre Precision and Recall</h2>
+<p>Precision is the share of predictions of a genre that were right; recall is the share of that genre’s tracks that were found. Low recall with moderate precision, as for Soul-RnB, means the model rarely dares to predict the genre.</p>
+{{PER_GENRE}}
+
+<h2 class="appendix" id="app:runs">All Training Runs</h2>
+{{ALL_RUNS}}
+
+<h2 class="appendix" id="app:repro">Reproducing the Results</h2>
+<p>With the FMA metadata and audio unzipped under <code>data/raw/</code> and the requirements installed, the main results are produced as follows. Every run begins with a one-batch forward and backward check, so that a broken configuration fails in seconds rather than hours.</p>
+<pre>python src/prepare_metadata.py --subset medium     # official split -> splits file
+python src/preprocess_mels.py  --subset medium     # decode once -> both caches
+python src/train.py --config configs/cnn.yaml      # Model A
+python src/extract_mert.py --config configs/mert.yaml
+python src/train.py --config configs/mert.yaml     # Model C
+python src/train.py --config configs/ast.yaml      # Model B
+bash   scripts/run_cnn_seeds.sh                    # extra CNN seeds
+bash   scripts/run_ast_seeds.sh                    # extra AST seeds, 10-epoch run
+python src/sweep.py                                # imbalance sweep
+python src/analyze_sweep.py --stage select
+python src/analyze_sweep.py --stage final          # seed means, bootstrap intervals
+python src/error_analysis.py                       # tests of Section 8
+python app/demo.py                                 # web application</pre>
+<p>The full fine-tune of Section&nbsp;@ref{sec:freeze} is obtained from the AST configuration with <code>--set run_name=ast_full model.freeze_layers=0</code>.</p>

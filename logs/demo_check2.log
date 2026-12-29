@@ -1,0 +1,18 @@
+Starting the demo: loading libraries and the model. This can take 20-60 seconds; please wait (don't press Ctrl+C) until it says 'Running on local URL'.
+Some weights of ASTForAudioClassification were not initialized from the model checkpoint at MIT/ast-finetuned-audioset-10-10-0.4593 and are newly initialized because the shapes did not match:
+- classifier.dense.bias: found shape torch.Size([527]) in the checkpoint and torch.Size([16]) in the model instantiated
+- classifier.dense.weight: found shape torch.Size([527, 768]) in the checkpoint and torch.Size([16, 768]) in the model instantiated
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+serving ast (ast)
+Open http://127.0.0.1:7860 (use this exact address, not 'localhost'). Keep this window open; press Ctrl+C to stop.
+Traceback (most recent call last):
+  File "C:\Users\tansb\Desktop\OpenMAP\app\demo.py", line 213, in <module>
+    main()
+  File "C:\Users\tansb\Desktop\OpenMAP\app\demo.py", line 209, in main
+    make_ui(pred).launch(server_name="127.0.0.1", server_port=args.port, inbrowser=True)
+  File "C:\Users\tansb\Desktop\OpenMAP\.venv\Lib\site-packages\gradio\blocks.py", line 2720, in launch
+    ) = http_server.start_server(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tansb\Desktop\OpenMAP\.venv\Lib\site-packages\gradio\http_server.py", line 157, in start_server
+    raise OSError(
+OSError: Cannot find empty port in range: 7860-7860. You can specify a different port by setting the GRADIO_SERVER_PORT environment variable or passing the `server_port` parameter to `launch()`.

@@ -1,0 +1,6 @@
+{
+  "best_val_macro_f1": 0.4703881523104745,
+  "best_epoch": 26,
+  "epochs_run": 30,
+  "batch_size": 32
+}

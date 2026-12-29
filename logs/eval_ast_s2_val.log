@@ -1,0 +1,28 @@
+Some weights of ASTForAudioClassification were not initialized from the model checkpoint at MIT/ast-finetuned-audioset-10-10-0.4593 and are newly initialized because the shapes did not match:
+- classifier.dense.bias: found shape torch.Size([527]) in the checkpoint and torch.Size([16]) in the model instantiated
+- classifier.dense.weight: found shape torch.Size([527, 768]) in the checkpoint and torch.Size([16, 768]) in the model instantiated
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+ast_s2 [validation] acc 0.7256 top3 0.8798 macro-F1 0.5719 weighted-F1 0.7256
+                     precision    recall  f1-score   support
+
+              Blues      0.500     0.250     0.333         8
+          Classical      0.892     0.935     0.913        62
+            Country      0.268     0.611     0.373        18
+     Easy Listening      0.000     0.000     0.000         2
+         Electronic      0.744     0.843     0.790       631
+       Experimental      0.576     0.587     0.581       225
+               Folk      0.605     0.684     0.642       152
+            Hip-Hop      0.853     0.736     0.790       220
+       Instrumental      0.446     0.412     0.429       131
+      International      0.798     0.735     0.765       102
+               Jazz      0.455     0.385     0.417        39
+Old-Time / Historic      0.951     0.765     0.848        51
+                Pop      0.179     0.156     0.167       122
+               Rock      0.907     0.835     0.870       711
+           Soul-RnB      0.471     0.444     0.457        18
+             Spoken      0.632     1.000     0.774        12
+
+           accuracy                          0.726      2504
+          macro avg      0.580     0.586     0.572      2504
+       weighted avg      0.731     0.726     0.726      2504
+

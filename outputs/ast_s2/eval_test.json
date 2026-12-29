@@ -1,0 +1,172 @@
+{
+  "acc": 0.7072317262830482,
+  "top3_acc": 0.8472006220839814,
+  "macro_f1": 0.5307467737030036,
+  "weighted_f1": 0.7030687273845444,
+  "run": "ast_s2",
+  "model": "ast",
+  "split": "test",
+  "n_tracks": 2572,
+  "best_epoch": 2,
+  "per_genre": {
+    "Blues": {
+      "precision": 0.14285714285714285,
+      "recall": 0.125,
+      "f1-score": 0.13333333333333333,
+      "support": 8.0
+    },
+    "Classical": {
+      "precision": 0.8194444444444444,
+      "recall": 0.9516129032258065,
+      "f1-score": 0.8805970149253731,
+      "support": 62.0
+    },
+    "Country": {
+      "precision": 0.35135135135135137,
+      "recall": 0.7222222222222222,
+      "f1-score": 0.4727272727272727,
+      "support": 18.0
+    },
+    "Easy Listening": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 6.0
+    },
+    "Electronic": {
+      "precision": 0.8126888217522659,
+      "recall": 0.8512658227848101,
+      "f1-score": 0.8315301391035549,
+      "support": 632.0
+    },
+    "Experimental": {
+      "precision": 0.502283105022831,
+      "recall": 0.4888888888888889,
+      "f1-score": 0.4954954954954955,
+      "support": 225.0
+    },
+    "Folk": {
+      "precision": 0.3858695652173913,
+      "recall": 0.46710526315789475,
+      "f1-score": 0.4226190476190476,
+      "support": 152.0
+    },
+    "Hip-Hop": {
+      "precision": 0.8457943925233645,
+      "recall": 0.8227272727272728,
+      "f1-score": 0.8341013824884793,
+      "support": 220.0
+    },
+    "Instrumental": {
+      "precision": 0.41379310344827586,
+      "recall": 0.3448275862068966,
+      "f1-score": 0.3761755485893417,
+      "support": 174.0
+    },
+    "International": {
+      "precision": 0.7681159420289855,
+      "recall": 0.5196078431372549,
+      "f1-score": 0.6198830409356725,
+      "support": 102.0
+    },
+    "Jazz": {
+      "precision": 0.6363636363636364,
+      "recall": 0.717948717948718,
+      "f1-score": 0.6746987951807228,
+      "support": 39.0
+    },
+    "Old-Time / Historic": {
+      "precision": 0.9615384615384616,
+      "recall": 0.9803921568627451,
+      "f1-score": 0.970873786407767,
+      "support": 51.0
+    },
+    "Pop": {
+      "precision": 0.39669421487603307,
+      "recall": 0.40336134453781514,
+      "f1-score": 0.4,
+      "support": 119.0
+    },
+    "Rock": {
+      "precision": 0.842998585572843,
+      "recall": 0.8394366197183099,
+      "f1-score": 0.8412138320395202,
+      "support": 710.0
+    },
+    "Soul-RnB": {
+      "precision": 0.3333333333333333,
+      "recall": 0.07142857142857142,
+      "f1-score": 0.11764705882352941,
+      "support": 42.0
+    },
+    "Spoken": {
+      "precision": 0.3076923076923077,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.42105263157894735,
+      "support": 12.0
+    },
+    "accuracy": 0.7072317262830482,
+    "macro avg": {
+      "precision": 0.5325511505014168,
+      "recall": 0.5607807424696171,
+      "f1-score": 0.5307467737030036,
+      "support": 2572.0
+    },
+    "weighted avg": {
+      "precision": 0.7065571911863778,
+      "recall": 0.7072317262830482,
+      "f1-score": 0.7030687273845444,
+      "support": 2572.0
+    }
+  },
+  "top_confusions": [
+    {
+      "true": "Easy Listening",
+      "pred": "Instrumental",
+      "rate": 0.833,
+      "count": 5
+    },
+    {
+      "true": "Soul-RnB",
+      "pred": "Rock",
+      "rate": 0.667,
+      "count": 28
+    },
+    {
+      "true": "Blues",
+      "pred": "Rock",
+      "rate": 0.5,
+      "count": 4
+    },
+    {
+      "true": "Instrumental",
+      "pred": "Folk",
+      "rate": 0.339,
+      "count": 59
+    },
+    {
+      "true": "Spoken",
+      "pred": "Experimental",
+      "rate": 0.25,
+      "count": 3
+    },
+    {
+      "true": "Blues",
+      "pred": "Experimental",
+      "rate": 0.25,
+      "count": 2
+    },
+    {
+      "true": "Pop",
+      "pred": "Electronic",
+      "rate": 0.227,
+      "count": 27
+    },
+    {
+      "true": "Folk",
+      "pred": "Experimental",
+      "rate": 0.211,
+      "count": 32
+    }
+  ]
+}

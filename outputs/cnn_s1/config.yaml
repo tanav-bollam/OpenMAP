@@ -1,0 +1,40 @@
+run_name: cnn_s1
+seed: 1
+data:
+  kind: mel
+  subset: medium
+  crop_frames: 431
+  eval_windows: 5
+  augment:
+    gain_db: 6.0
+    freq_masks: 2
+    freq_mask_width: 20
+    time_masks: 2
+    time_mask_width: 40
+model:
+  name: cnn
+  channels:
+  - 32
+  - 64
+  - 128
+  - 256
+  - 512
+  dropout:
+  - 0.5
+  - 0.3
+train:
+  epochs: 30
+  early_stop_patience: 8
+  batch_size: 32
+  fallback_batch_sizes:
+  - 16
+  eval_batch_size: 16
+  lr: 0.001
+  weight_decay: 0.0001
+  warmup_pct: 0.1
+  amp: bf16
+  mixup_alpha: 0.2
+  label_smoothing: 0.1
+  class_weighting: inv_sqrt
+  num_workers: 6
+  batch_size_used: 32

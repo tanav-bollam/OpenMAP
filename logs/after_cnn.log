@@ -1,0 +1,36 @@
+=== [2026-11-17 03:32:40] waiting for the CNN seeds
+=== [2026-11-17 08:09:09] 1) final analysis with all CNN seeds
+=== [2026-11-17 08:09:11] 2) error-analysis tests
+=== [2026-11-17 08:09:18] 3a) AST: measure step time and choose the training fraction
+Some weights of ASTForAudioClassification were not initialized from the model checkpoint at MIT/ast-finetuned-audioset-10-10-0.4593 and are newly initialized because the shapes did not match:
+- classifier.dense.bias: found shape torch.Size([527]) in the checkpoint and torch.Size([16]) in the model instantiated
+- classifier.dense.weight: found shape torch.Size([527, 768]) in the checkpoint and torch.Size([16, 768]) in the model instantiated
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+{
+  "batch_size": 8,
+  "step_time_s": 0.3066948652267456,
+  "train_samples_per_s": 26.084557998991738,
+  "eval_windows_per_s": 45.94283607016771,
+  "peak_gpu_gb": 1.156284928,
+  "budget_hours": 3.0,
+  "epochs": 3,
+  "val_time_per_epoch_s": 163.50753768285117,
+  "full_epoch_train_time_s": 763.0568246841431,
+  "chosen_train_fraction": 1.0,
+  "est_total_hours": 0.7721369686391618
+}
+FRACTION=1.0
+BATCH=8
+=== [2026-11-17 08:09:50] 3b) AST smoke test (one batch forward/backward)
+Some weights of ASTForAudioClassification were not initialized from the model checkpoint at MIT/ast-finetuned-audioset-10-10-0.4593 and are newly initialized because the shapes did not match:
+- classifier.dense.bias: found shape torch.Size([527]) in the checkpoint and torch.Size([16]) in the model instantiated
+- classifier.dense.weight: found shape torch.Size([527, 768]) in the checkpoint and torch.Size([16, 768]) in the model instantiated
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+model ast: 28.37M trainable params | subset medium (16 classes) | amp torch.bfloat16
+smoke test OK: batch (8, 163840) loss 1.2761 peak GPU mem 1.76 GB
+=== [2026-11-17 08:10:04] 3c) AST quick test (1 epoch on a small slice of fma_small)
+epoch   1 | train loss 1.8520 acc 0.355 | val loss 1.4380 acc 0.537 macro-F1 0.506 | 75s *
+best val macro-F1 0.5062 at epoch 1 -> C:\Users\tansb\Desktop\OpenMAP\outputs\ast_quick\best.pt
+=== [2026-11-17 08:11:35] 3d) AST reduced fine-tune: train_fraction=1.0, batch=8
+=== [2026-11-17 09:26:15] 3e) AST evaluation (validation + test)
+=== [2026-11-17 09:34:52] AFTER-CNN CHAIN DONE

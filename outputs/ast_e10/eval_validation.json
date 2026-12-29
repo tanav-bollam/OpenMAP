@@ -1,0 +1,172 @@
+{
+  "acc": 0.702076677316294,
+  "top3_acc": 0.8726038338658147,
+  "macro_f1": 0.5581509801499799,
+  "weighted_f1": 0.7036967684188042,
+  "run": "ast_e10",
+  "model": "ast",
+  "split": "validation",
+  "n_tracks": 2504,
+  "best_epoch": 6,
+  "per_genre": {
+    "Blues": {
+      "precision": 0.25,
+      "recall": 0.25,
+      "f1-score": 0.25,
+      "support": 8.0
+    },
+    "Classical": {
+      "precision": 0.9347826086956522,
+      "recall": 0.6935483870967742,
+      "f1-score": 0.7962962962962963,
+      "support": 62.0
+    },
+    "Country": {
+      "precision": 0.5454545454545454,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.6,
+      "support": 18.0
+    },
+    "Easy Listening": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 2.0
+    },
+    "Electronic": {
+      "precision": 0.7489114658925979,
+      "recall": 0.8177496038034865,
+      "f1-score": 0.7818181818181819,
+      "support": 631.0
+    },
+    "Experimental": {
+      "precision": 0.5635593220338984,
+      "recall": 0.5911111111111111,
+      "f1-score": 0.5770065075921909,
+      "support": 225.0
+    },
+    "Folk": {
+      "precision": 0.5602409638554217,
+      "recall": 0.6118421052631579,
+      "f1-score": 0.5849056603773585,
+      "support": 152.0
+    },
+    "Hip-Hop": {
+      "precision": 0.8272251308900523,
+      "recall": 0.7181818181818181,
+      "f1-score": 0.7688564476885644,
+      "support": 220.0
+    },
+    "Instrumental": {
+      "precision": 0.3425925925925926,
+      "recall": 0.2824427480916031,
+      "f1-score": 0.30962343096234307,
+      "support": 131.0
+    },
+    "International": {
+      "precision": 0.7934782608695652,
+      "recall": 0.7156862745098039,
+      "f1-score": 0.7525773195876289,
+      "support": 102.0
+    },
+    "Jazz": {
+      "precision": 0.3023255813953488,
+      "recall": 0.3333333333333333,
+      "f1-score": 0.3170731707317073,
+      "support": 39.0
+    },
+    "Old-Time / Historic": {
+      "precision": 0.975,
+      "recall": 0.7647058823529411,
+      "f1-score": 0.8571428571428571,
+      "support": 51.0
+    },
+    "Pop": {
+      "precision": 0.16417910447761194,
+      "recall": 0.18032786885245902,
+      "f1-score": 0.171875,
+      "support": 122.0
+    },
+    "Rock": {
+      "precision": 0.868421052631579,
+      "recall": 0.8354430379746836,
+      "f1-score": 0.8516129032258064,
+      "support": 711.0
+    },
+    "Soul-RnB": {
+      "precision": 0.44,
+      "recall": 0.6111111111111112,
+      "f1-score": 0.5116279069767442,
+      "support": 18.0
+    },
+    "Spoken": {
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1-score": 0.8,
+      "support": 12.0
+    },
+    "accuracy": 0.702076677316294,
+    "macro avg": {
+      "precision": 0.5614273309659708,
+      "recall": 0.5670093717718093,
+      "f1-score": 0.5581509801499799,
+      "support": 2504.0
+    },
+    "weighted avg": {
+      "precision": 0.7096693971146444,
+      "recall": 0.702076677316294,
+      "f1-score": 0.7036967684188042,
+      "support": 2504.0
+    }
+  },
+  "top_confusions": [
+    {
+      "true": "Easy Listening",
+      "pred": "Pop",
+      "rate": 0.5,
+      "count": 1
+    },
+    {
+      "true": "Easy Listening",
+      "pred": "Experimental",
+      "rate": 0.5,
+      "count": 1
+    },
+    {
+      "true": "Jazz",
+      "pred": "Folk",
+      "rate": 0.385,
+      "count": 15
+    },
+    {
+      "true": "Blues",
+      "pred": "Folk",
+      "rate": 0.375,
+      "count": 3
+    },
+    {
+      "true": "Instrumental",
+      "pred": "Electronic",
+      "rate": 0.282,
+      "count": 37
+    },
+    {
+      "true": "Pop",
+      "pred": "Electronic",
+      "rate": 0.254,
+      "count": 31
+    },
+    {
+      "true": "Old-Time / Historic",
+      "pred": "Jazz",
+      "rate": 0.235,
+      "count": 12
+    },
+    {
+      "true": "Classical",
+      "pred": "Instrumental",
+      "rate": 0.226,
+      "count": 14
+    }
+  ]
+}

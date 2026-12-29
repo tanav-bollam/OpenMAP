@@ -1,0 +1,14 @@
+Some weights of ASTForAudioClassification were not initialized from the model checkpoint at MIT/ast-finetuned-audioset-10-10-0.4593 and are newly initialized because the shapes did not match:
+- classifier.dense.bias: found shape torch.Size([527]) in the checkpoint and torch.Size([8]) in the model instantiated
+- classifier.dense.weight: found shape torch.Size([527, 768]) in the checkpoint and torch.Size([8, 768]) in the model instantiated
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Some weights of ASTForAudioClassification were not initialized from the model checkpoint at MIT/ast-finetuned-audioset-10-10-0.4593 and are newly initialized because the shapes did not match:
+- classifier.dense.bias: found shape torch.Size([527]) in the checkpoint and torch.Size([8]) in the model instantiated
+- classifier.dense.weight: found shape torch.Size([527, 768]) in the checkpoint and torch.Size([8, 768]) in the model instantiated
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+using a stratified 4% of the training split: 256 tracks
+model ast: 28.36M trainable params | subset small (8 classes) | amp torch.bfloat16
+smoke test OK: batch (8, 163840) loss 2.4157 peak GPU mem 1.76 GB
+training ast_quick: 256 train tracks, batch 8, 32 steps/epoch, up to 1 epochs
+epoch   1 | train loss 1.8520 acc 0.355 | val loss 1.4380 acc 0.537 macro-F1 0.506 | 75s *
+best val macro-F1 0.5062 at epoch 1 -> C:\Users\tansb\Desktop\OpenMAP\outputs\ast_quick\best.pt

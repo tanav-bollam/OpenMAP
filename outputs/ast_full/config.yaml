@@ -1,0 +1,33 @@
+run_name: ast_full
+seed: 42
+data:
+  kind: wave
+  subset: medium
+  sample_rate: 16000
+  crop_seconds: 10.24
+  eval_windows: 3
+  train_fraction: 1.0
+model:
+  name: ast
+  checkpoint: MIT/ast-finetuned-audioset-10-10-0.4593
+  gradient_checkpointing: true
+  freeze_layers: 0
+  lr_backbone: 1.0e-05
+  lr_head: 0.001
+train:
+  epochs: 3
+  early_stop_patience: 3
+  batch_size: 8
+  fallback_batch_sizes:
+  - 4
+  eval_batch_size: 4
+  lr: 1.0e-05
+  weight_decay: 0.0001
+  warmup_pct: 0.1
+  amp: bf16
+  mixup_alpha: 0.0
+  label_smoothing: 0.1
+  class_weighting: inv_sqrt
+  num_workers: 3
+  val_num_workers: 2
+  batch_size_used: 8

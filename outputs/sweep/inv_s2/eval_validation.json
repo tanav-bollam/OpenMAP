@@ -1,0 +1,172 @@
+{
+  "acc": 0.11541533546325879,
+  "top3_acc": 0.6865015974440895,
+  "macro_f1": 0.33276931119568304,
+  "weighted_f1": 0.14706018585217817,
+  "run": "inv_s2",
+  "model": "mert_head",
+  "split": "validation",
+  "n_tracks": 2504,
+  "best_epoch": 53,
+  "per_genre": {
+    "Blues": {
+      "precision": 0.23076923076923078,
+      "recall": 0.375,
+      "f1-score": 0.2857142857142857,
+      "support": 8.0
+    },
+    "Classical": {
+      "precision": 0.9649122807017544,
+      "recall": 0.8870967741935484,
+      "f1-score": 0.9243697478991597,
+      "support": 62.0
+    },
+    "Country": {
+      "precision": 0.5294117647058824,
+      "recall": 0.5,
+      "f1-score": 0.5142857142857142,
+      "support": 18.0
+    },
+    "Easy Listening": {
+      "precision": 0.000946969696969697,
+      "recall": 1.0,
+      "f1-score": 0.001892147587511826,
+      "support": 2.0
+    },
+    "Electronic": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 631.0
+    },
+    "Experimental": {
+      "precision": 0.65,
+      "recall": 0.057777777777777775,
+      "f1-score": 0.10612244897959183,
+      "support": 225.0
+    },
+    "Folk": {
+      "precision": 0.7681159420289855,
+      "recall": 0.34868421052631576,
+      "f1-score": 0.4796380090497738,
+      "support": 152.0
+    },
+    "Hip-Hop": {
+      "precision": 0.9761904761904762,
+      "recall": 0.18636363636363637,
+      "f1-score": 0.31297709923664124,
+      "support": 220.0
+    },
+    "Instrumental": {
+      "precision": 0.42857142857142855,
+      "recall": 0.022900763358778626,
+      "f1-score": 0.043478260869565216,
+      "support": 131.0
+    },
+    "International": {
+      "precision": 0.8333333333333334,
+      "recall": 0.4411764705882353,
+      "f1-score": 0.5769230769230769,
+      "support": 102.0
+    },
+    "Jazz": {
+      "precision": 0.46153846153846156,
+      "recall": 0.3076923076923077,
+      "f1-score": 0.36923076923076925,
+      "support": 39.0
+    },
+    "Old-Time / Historic": {
+      "precision": 0.975,
+      "recall": 0.7647058823529411,
+      "f1-score": 0.8571428571428571,
+      "support": 51.0
+    },
+    "Pop": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 122.0
+    },
+    "Rock": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 711.0
+    },
+    "Soul-RnB": {
+      "precision": 0.125,
+      "recall": 0.16666666666666666,
+      "f1-score": 0.14285714285714285,
+      "support": 18.0
+    },
+    "Spoken": {
+      "precision": 0.5789473684210527,
+      "recall": 0.9166666666666666,
+      "f1-score": 0.7096774193548387,
+      "support": 12.0
+    },
+    "accuracy": 0.11541533546325879,
+    "macro avg": {
+      "precision": 0.4701710784973484,
+      "recall": 0.37342069726167965,
+      "f1-score": 0.33276931119568304,
+      "support": 2504.0
+    },
+    "weighted avg": {
+      "precision": 0.30632299299839566,
+      "recall": 0.11541533546325879,
+      "f1-score": 0.14706018585217817,
+      "support": 2504.0
+    }
+  },
+  "top_confusions": [
+    {
+      "true": "Rock",
+      "pred": "Easy Listening",
+      "rate": 0.979,
+      "count": 696
+    },
+    {
+      "true": "Electronic",
+      "pred": "Easy Listening",
+      "rate": 0.965,
+      "count": 609
+    },
+    {
+      "true": "Pop",
+      "pred": "Easy Listening",
+      "rate": 0.959,
+      "count": 117
+    },
+    {
+      "true": "Instrumental",
+      "pred": "Easy Listening",
+      "rate": 0.939,
+      "count": 123
+    },
+    {
+      "true": "Experimental",
+      "pred": "Easy Listening",
+      "rate": 0.889,
+      "count": 200
+    },
+    {
+      "true": "Soul-RnB",
+      "pred": "Easy Listening",
+      "rate": 0.833,
+      "count": 15
+    },
+    {
+      "true": "Hip-Hop",
+      "pred": "Easy Listening",
+      "rate": 0.777,
+      "count": 171
+    },
+    {
+      "true": "Folk",
+      "pred": "Easy Listening",
+      "rate": 0.599,
+      "count": 91
+    }
+  ]
+}

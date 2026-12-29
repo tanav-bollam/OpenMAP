@@ -1,0 +1,20 @@
+98565	LibsndfileError: Unspecified internal error.
+98567	LibsndfileError: Unspecified internal error.
+98569	LibsndfileError: Unspecified internal error.
+99134	LibsndfileError: Error opening 'C:\\Users\\tansb\\Desktop\\OpenMAP\\data\\raw\\fma_small\\099\\099134.mp3': File does not exist or is not a regular file (possibly a pipe?).
+108925	LibsndfileError: Error opening 'C:\\Users\\tansb\\Desktop\\OpenMAP\\data\\raw\\fma_small\\108\\108925.mp3': File does not exist or is not a regular file (possibly a pipe?).
+133297	LibsndfileError: Error opening 'C:\\Users\\tansb\\Desktop\\OpenMAP\\data\\raw\\fma_small\\133\\133297.mp3': File does not exist or is not a regular file (possibly a pipe?).
+1486	LibsndfileError: Error opening 'C:\\Users\\tansb\\Desktop\\OpenMAP\\data\\raw\\fma_medium\\001\\001486.mp3': File does not exist or is not a regular file (possibly a pipe?).
+5574	LibsndfileError: Error opening 'C:\\Users\\tansb\\Desktop\\OpenMAP\\data\\raw\\fma_medium\\005\\005574.mp3': File does not exist or is not a regular file (possibly a pipe?).
+65753	LibsndfileError: Error opening 'C:\\Users\\tansb\\Desktop\\OpenMAP\\data\\raw\\fma_medium\\065\\065753.mp3': File does not exist or is not a regular file (possibly a pipe?).
+80391	LibsndfileError: Error opening 'C:\\Users\\tansb\\Desktop\\OpenMAP\\data\\raw\\fma_medium\\080\\080391.mp3': File does not exist or is not a regular file (possibly a pipe?).
+98559	LibsndfileError: Error opening 'C:\\Users\\tansb\\Desktop\\OpenMAP\\data\\raw\\fma_medium\\098\\098559.mp3': File does not exist or is not a regular file (possibly a pipe?).
+98560	LibsndfileError: Error opening 'C:\\Users\\tansb\\Desktop\\OpenMAP\\data\\raw\\fma_medium\\098\\098560.mp3': File does not exist or is not a regular file (possibly a pipe?).
+98566	LibsndfileError: Unspecified internal error.
+98568	LibsndfileError: Unspecified internal error.
+98558	LibsndfileError: Error opening 'C:\\Users\\tansb\\Desktop\\OpenMAP\\data\\raw\\fma_medium\\098\\098558.mp3': File does not exist or is not a regular file (possibly a pipe?).
+98571	LibsndfileError: Error opening 'C:\\Users\\tansb\\Desktop\\OpenMAP\\data\\raw\\fma_medium\\098\\098571.mp3': File does not exist or is not a regular file (possibly a pipe?).
+105247	LibsndfileError: Error opening 'C:\\Users\\tansb\\Desktop\\OpenMAP\\data\\raw\\fma_medium\\105\\105247.mp3': File does not exist or is not a regular file (possibly a pipe?).
+126981	LibsndfileError: Error opening 'C:\\Users\\tansb\\Desktop\\OpenMAP\\data\\raw\\fma_medium\\126\\126981.mp3': File does not exist or is not a regular file (possibly a pipe?).
+127336	LibsndfileError: Error opening 'C:\\Users\\tansb\\Desktop\\OpenMAP\\data\\raw\\fma_medium\\127\\127336.mp3': File does not exist or is not a regular file (possibly a pipe?).
+143992	LibsndfileError: Error opening 'C:\\Users\\tansb\\Desktop\\OpenMAP\\data\\raw\\fma_medium\\143\\143992.mp3': File does not exist or is not a regular file (possibly a pipe?).

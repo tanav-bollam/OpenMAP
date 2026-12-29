@@ -1,8 +1,14 @@
 .venv/
 __pycache__/
 *.pyc
-data/
-outputs/
 .gradio/
-logs/
-logs/
+
+# Large, regenerable data (see DATA_REDOWNLOAD.md)
+data/raw/
+data/wav24k/
+data/mels/
+data/embeddings/
+data/embeddings_all.npy
+
+# Model checkpoints are too large for git; they are attached to the GitHub Release instead
+*.pt

@@ -1,0 +1,172 @@
+{
+  "acc": 0.7312300319488818,
+  "top3_acc": 0.875,
+  "macro_f1": 0.5736969811111108,
+  "weighted_f1": 0.7282798586528865,
+  "run": "ast_full",
+  "model": "ast",
+  "split": "validation",
+  "n_tracks": 2504,
+  "best_epoch": 3,
+  "per_genre": {
+    "Blues": {
+      "precision": 0.3,
+      "recall": 0.375,
+      "f1-score": 0.3333333333333333,
+      "support": 8.0
+    },
+    "Classical": {
+      "precision": 0.9333333333333333,
+      "recall": 0.9032258064516129,
+      "f1-score": 0.9180327868852459,
+      "support": 62.0
+    },
+    "Country": {
+      "precision": 0.4666666666666667,
+      "recall": 0.3888888888888889,
+      "f1-score": 0.42424242424242425,
+      "support": 18.0
+    },
+    "Easy Listening": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 2.0
+    },
+    "Electronic": {
+      "precision": 0.7532846715328467,
+      "recall": 0.8177496038034865,
+      "f1-score": 0.78419452887538,
+      "support": 631.0
+    },
+    "Experimental": {
+      "precision": 0.5265017667844523,
+      "recall": 0.6622222222222223,
+      "f1-score": 0.5866141732283464,
+      "support": 225.0
+    },
+    "Folk": {
+      "precision": 0.6041666666666666,
+      "recall": 0.7631578947368421,
+      "f1-score": 0.6744186046511628,
+      "support": 152.0
+    },
+    "Hip-Hop": {
+      "precision": 0.8736842105263158,
+      "recall": 0.7545454545454545,
+      "f1-score": 0.8097560975609757,
+      "support": 220.0
+    },
+    "Instrumental": {
+      "precision": 0.449438202247191,
+      "recall": 0.3053435114503817,
+      "f1-score": 0.36363636363636365,
+      "support": 131.0
+    },
+    "International": {
+      "precision": 0.7572815533980582,
+      "recall": 0.7647058823529411,
+      "f1-score": 0.7609756097560976,
+      "support": 102.0
+    },
+    "Jazz": {
+      "precision": 0.325,
+      "recall": 0.3333333333333333,
+      "f1-score": 0.3291139240506329,
+      "support": 39.0
+    },
+    "Old-Time / Historic": {
+      "precision": 0.975,
+      "recall": 0.7647058823529411,
+      "f1-score": 0.8571428571428571,
+      "support": 51.0
+    },
+    "Pop": {
+      "precision": 0.23333333333333334,
+      "recall": 0.1721311475409836,
+      "f1-score": 0.19811320754716982,
+      "support": 122.0
+    },
+    "Rock": {
+      "precision": 0.907185628742515,
+      "recall": 0.8523206751054853,
+      "f1-score": 0.8788977519941987,
+      "support": 711.0
+    },
+    "Soul-RnB": {
+      "precision": 0.47368421052631576,
+      "recall": 0.5,
+      "f1-score": 0.4864864864864865,
+      "support": 18.0
+    },
+    "Spoken": {
+      "precision": 0.631578947368421,
+      "recall": 1.0,
+      "f1-score": 0.7741935483870968,
+      "support": 12.0
+    },
+    "accuracy": 0.7312300319488818,
+    "macro avg": {
+      "precision": 0.5756336994453822,
+      "recall": 0.5848331439240358,
+      "f1-score": 0.5736969811111108,
+      "support": 2504.0
+    },
+    "weighted avg": {
+      "precision": 0.7326661686825044,
+      "recall": 0.7312300319488818,
+      "f1-score": 0.7282798586528865,
+      "support": 2504.0
+    }
+  },
+  "top_confusions": [
+    {
+      "true": "Blues",
+      "pred": "Folk",
+      "rate": 0.5,
+      "count": 4
+    },
+    {
+      "true": "Easy Listening",
+      "pred": "International",
+      "rate": 0.5,
+      "count": 1
+    },
+    {
+      "true": "Easy Listening",
+      "pred": "Experimental",
+      "rate": 0.5,
+      "count": 1
+    },
+    {
+      "true": "Jazz",
+      "pred": "Folk",
+      "rate": 0.462,
+      "count": 18
+    },
+    {
+      "true": "Instrumental",
+      "pred": "Electronic",
+      "rate": 0.29,
+      "count": 38
+    },
+    {
+      "true": "Soul-RnB",
+      "pred": "Pop",
+      "rate": 0.278,
+      "count": 5
+    },
+    {
+      "true": "Pop",
+      "pred": "Electronic",
+      "rate": 0.262,
+      "count": 32
+    },
+    {
+      "true": "Old-Time / Historic",
+      "pred": "Jazz",
+      "rate": 0.235,
+      "count": 12
+    }
+  ]
+}

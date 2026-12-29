@@ -1,0 +1,26 @@
+[1/25] sweep/base_s1: done in 0s
+[2/25] sweep/noweight_s1: done in 209s
+[3/25] sweep/inv_s1: done in 189s
+[4/25] sweep/sampler_sqrt_s1: done in 150s
+[5/25] sweep/sampler_inv_s1: done in 0s
+[6/25] sweep/base_s2: done in 184s
+[7/25] sweep/noweight_s2: done in 198s
+[8/25] sweep/inv_s2: done in 231s
+[9/25] sweep/sampler_sqrt_s2: done in 171s
+[10/25] sweep/sampler_inv_s2: done in 149s
+[11/25] sweep/base_s3: done in 249s
+[12/25] sweep/noweight_s3: done in 194s
+[13/25] sweep/inv_s3: done in 254s
+[14/25] sweep/sampler_sqrt_s3: done in 233s
+[15/25] sweep/sampler_inv_s3: done in 226s
+[16/25] sweep/base_s4: done in 239s
+[17/25] sweep/noweight_s4: done in 178s
+[18/25] sweep/inv_s4: done in 171s
+[19/25] sweep/sampler_sqrt_s4: done in 199s
+[20/25] sweep/sampler_inv_s4: done in 195s
+[21/25] sweep/base_s5: done in 168s
+[22/25] sweep/noweight_s5: done in 221s
+[23/25] sweep/inv_s5: done in 266s
+[24/25] sweep/sampler_sqrt_s5: done in 205s
+[25/25] sweep/sampler_inv_s5: done in 259s
+finished; 0 failures []

@@ -1,0 +1,33 @@
+=== [2026-11-17 08:10:57] waiting for chain 2
+=== [2026-11-17 09:35:13] time a full fine-tune (freeze_layers=0)
+Some weights of ASTForAudioClassification were not initialized from the model checkpoint at MIT/ast-finetuned-audioset-10-10-0.4593 and are newly initialized because the shapes did not match:
+- classifier.dense.bias: found shape torch.Size([527]) in the checkpoint and torch.Size([16]) in the model instantiated
+- classifier.dense.weight: found shape torch.Size([527, 768]) in the checkpoint and torch.Size([16, 768]) in the model instantiated
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+{
+  "batch_size": 8,
+  "step_time_s": 0.6171278357505798,
+  "train_samples_per_s": 12.963278491999999,
+  "eval_windows_per_s": 44.722996624041166,
+  "peak_gpu_gb": 2.207466496,
+  "assumed_slowdown": 1.65,
+  "budget_hours": 3.0,
+  "epochs": 3,
+  "val_time_per_epoch_s": 277.1460084438324,
+  "full_epoch_train_time_s": 2533.4331913232804,
+  "chosen_train_fraction": 1.0,
+  "est_total_hours": 2.34214933313926
+}
+EPOCHS=3
+FRACTION=1.0
+BATCH=8
+=== [2026-11-17 09:35:33] smoke test (full fine-tune, batch 8)
+Some weights of ASTForAudioClassification were not initialized from the model checkpoint at MIT/ast-finetuned-audioset-10-10-0.4593 and are newly initialized because the shapes did not match:
+- classifier.dense.bias: found shape torch.Size([527]) in the checkpoint and torch.Size([16]) in the model instantiated
+- classifier.dense.weight: found shape torch.Size([527, 768]) in the checkpoint and torch.Size([16, 768]) in the model instantiated
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+model ast: 86.20M trainable params | subset medium (16 classes) | amp torch.bfloat16
+smoke test OK: batch (8, 163840) loss 1.2761 peak GPU mem 4.28 GB
+=== [2026-11-17 09:35:50] full fine-tune: 3 epochs
+=== [2026-11-17 11:37:43] evaluate ast_full (validation + test)
+=== [2026-11-17 11:48:14] AST FULL CHAIN DONE

@@ -1,0 +1,23 @@
+Some weights of ASTForAudioClassification were not initialized from the model checkpoint at MIT/ast-finetuned-audioset-10-10-0.4593 and are newly initialized because the shapes did not match:
+- classifier.dense.bias: found shape torch.Size([527]) in the checkpoint and torch.Size([16]) in the model instantiated
+- classifier.dense.weight: found shape torch.Size([527, 768]) in the checkpoint and torch.Size([16, 768]) in the model instantiated
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Some weights of ASTForAudioClassification were not initialized from the model checkpoint at MIT/ast-finetuned-audioset-10-10-0.4593 and are newly initialized because the shapes did not match:
+- classifier.dense.bias: found shape torch.Size([527]) in the checkpoint and torch.Size([16]) in the model instantiated
+- classifier.dense.weight: found shape torch.Size([527, 768]) in the checkpoint and torch.Size([16, 768]) in the model instantiated
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+model ast: 28.37M trainable params | subset medium (16 classes) | amp torch.bfloat16
+smoke test OK: batch (8, 163840) loss 1.2761 peak GPU mem 1.76 GB
+training ast_e10: 19904 train tracks, batch 8, 2488 steps/epoch, up to 10 epochs
+epoch   1 | train loss 0.8534 acc 0.624 | val loss 1.4274 acc 0.687 macro-F1 0.512 | 1429s *
+epoch   2 | train loss 0.7545 acc 0.696 | val loss 1.2807 acc 0.732 macro-F1 0.530 | 1370s *
+epoch   3 | train loss 0.7120 acc 0.728 | val loss 1.3474 acc 0.695 macro-F1 0.519 | 1366s
+epoch   4 | train loss 0.6775 acc 0.757 | val loss 1.3111 acc 0.720 macro-F1 0.537 | 1378s *
+epoch   5 | train loss 0.6436 acc 0.787 | val loss 1.3461 acc 0.704 macro-F1 0.557 | 1380s *
+epoch   6 | train loss 0.6147 acc 0.816 | val loss 1.3495 acc 0.702 macro-F1 0.559 | 1381s *
+epoch   7 | train loss 0.5920 acc 0.843 | val loss 1.3825 acc 0.712 macro-F1 0.536 | 1792s
+epoch   8 | train loss 0.5729 acc 0.864 | val loss 1.3855 acc 0.711 macro-F1 0.544 | 1556s
+epoch   9 | train loss 0.5620 acc 0.879 | val loss 1.3938 acc 0.707 macro-F1 0.538 | 2006s
+epoch  10 | train loss 0.5579 acc 0.883 | val loss 1.3935 acc 0.709 macro-F1 0.542 | 1542s
+early stopping: no val macro-F1 improvement for 4 epochs
+best val macro-F1 0.5586 at epoch 6 -> C:\Users\tansb\Desktop\OpenMAP\outputs\ast_e10\best.pt

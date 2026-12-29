@@ -1,0 +1,117 @@
+=== [2026-11-17 03:26:23] pre-flight: CNN quick run (3 epochs on fma_small) with the current train.py
+model cnn: 4.98M trainable params | subset small (8 classes) | amp torch.bfloat16
+smoke test OK: batch (32, 1, 128, 431) loss 2.3946 peak GPU mem 1.66 GB
+training cnn_quick: 6394 train tracks, batch 32, 199 steps/epoch, up to 3 epochs
+epoch   1 | train loss 1.9672 acc 0.210 | val loss 1.7897 acc 0.318 macro-F1 0.253 | 65s *
+epoch   2 | train loss 1.8281 acc 0.233 | val loss 1.5481 acc 0.431 macro-F1 0.393 | 33s *
+epoch   3 | train loss 1.7448 acc 0.289 | val loss 1.4836 acc 0.476 macro-F1 0.443 | 33s *
+best val macro-F1 0.4430 at epoch 3 -> C:\Users\tansb\Desktop\OpenMAP\outputs\cnn_quick\best.pt
+=== [2026-11-17 03:28:58] train cnn_s1 (seed 1)
+model cnn: 4.98M trainable params | subset medium (16 classes) | amp torch.bfloat16
+smoke test OK: batch (32, 1, 128, 431) loss 1.5137 peak GPU mem 1.66 GB
+training cnn_s1: 19904 train tracks, batch 32, 622 steps/epoch, up to 30 epochs
+epoch   1 | train loss 1.0570 acc 0.284 | val loss 2.1090 acc 0.478 macro-F1 0.199 | 137s *
+epoch   2 | train loss 1.0031 acc 0.336 | val loss 2.2517 acc 0.356 macro-F1 0.204 | 140s *
+epoch   3 | train loss 0.9845 acc 0.359 | val loss 1.8778 acc 0.586 macro-F1 0.285 | 166s *
+epoch   4 | train loss 0.9702 acc 0.362 | val loss 1.9737 acc 0.538 macro-F1 0.306 | 189s *
+epoch   5 | train loss 0.9583 acc 0.379 | val loss 1.8679 acc 0.566 macro-F1 0.302 | 193s
+epoch   6 | train loss 0.9456 acc 0.374 | val loss 2.0866 acc 0.486 macro-F1 0.242 | 204s
+epoch   7 | train loss 0.9402 acc 0.381 | val loss 1.8123 acc 0.601 macro-F1 0.325 | 214s *
+epoch   8 | train loss 0.9385 acc 0.395 | val loss 1.6995 acc 0.643 macro-F1 0.375 | 207s *
+epoch   9 | train loss 0.9283 acc 0.409 | val loss 1.8857 acc 0.533 macro-F1 0.327 | 208s
+epoch  10 | train loss 0.9208 acc 0.403 | val loss 1.6535 acc 0.671 macro-F1 0.384 | 206s *
+epoch  11 | train loss 0.9153 acc 0.394 | val loss 1.6660 acc 0.652 macro-F1 0.352 | 204s
+epoch  12 | train loss 0.9100 acc 0.420 | val loss 1.6270 acc 0.665 macro-F1 0.373 | 198s
+epoch  13 | train loss 0.9062 acc 0.409 | val loss 1.6567 acc 0.639 macro-F1 0.346 | 192s
+epoch  14 | train loss 0.9038 acc 0.407 | val loss 1.5810 acc 0.691 macro-F1 0.401 | 199s *
+epoch  15 | train loss 0.8981 acc 0.408 | val loss 1.6426 acc 0.663 macro-F1 0.388 | 170s
+epoch  16 | train loss 0.8915 acc 0.420 | val loss 1.5822 acc 0.675 macro-F1 0.400 | 165s
+epoch  17 | train loss 0.8922 acc 0.418 | val loss 1.6129 acc 0.667 macro-F1 0.400 | 163s
+epoch  18 | train loss 0.8821 acc 0.408 | val loss 1.5350 acc 0.694 macro-F1 0.436 | 170s *
+epoch  19 | train loss 0.8765 acc 0.410 | val loss 1.5223 acc 0.689 macro-F1 0.427 | 165s
+epoch  20 | train loss 0.8723 acc 0.421 | val loss 1.5248 acc 0.703 macro-F1 0.430 | 166s
+epoch  21 | train loss 0.8627 acc 0.430 | val loss 1.5327 acc 0.698 macro-F1 0.437 | 178s *
+epoch  22 | train loss 0.8630 acc 0.417 | val loss 1.5450 acc 0.695 macro-F1 0.432 | 179s
+epoch  23 | train loss 0.8544 acc 0.428 | val loss 1.4891 acc 0.707 macro-F1 0.454 | 173s *
+epoch  24 | train loss 0.8557 acc 0.408 | val loss 1.5140 acc 0.702 macro-F1 0.445 | 182s
+epoch  25 | train loss 0.8490 acc 0.428 | val loss 1.4469 acc 0.714 macro-F1 0.462 | 174s *
+epoch  26 | train loss 0.8491 acc 0.425 | val loss 1.4747 acc 0.712 macro-F1 0.464 | 173s *
+epoch  27 | train loss 0.8425 acc 0.445 | val loss 1.4670 acc 0.710 macro-F1 0.460 | 213s
+epoch  28 | train loss 0.8395 acc 0.423 | val loss 1.4802 acc 0.709 macro-F1 0.456 | 189s
+epoch  29 | train loss 0.8412 acc 0.449 | val loss 1.4655 acc 0.712 macro-F1 0.461 | 186s
+epoch  30 | train loss 0.8439 acc 0.418 | val loss 1.4754 acc 0.705 macro-F1 0.451 | 181s
+best val macro-F1 0.4640 at epoch 26 -> C:\Users\tansb\Desktop\OpenMAP\outputs\cnn_s1\best.pt
+=== [2026-11-17 05:00:49] evaluate cnn_s1 (validation + test)
+=== [2026-11-17 05:02:56] train cnn_s2 (seed 2)
+model cnn: 4.98M trainable params | subset medium (16 classes) | amp torch.bfloat16
+smoke test OK: batch (32, 1, 128, 431) loss 1.3608 peak GPU mem 1.66 GB
+training cnn_s2: 19904 train tracks, batch 32, 622 steps/epoch, up to 30 epochs
+epoch   1 | train loss 1.0548 acc 0.296 | val loss 2.1051 acc 0.435 macro-F1 0.226 | 156s *
+epoch   2 | train loss 0.9974 acc 0.325 | val loss 1.9564 acc 0.540 macro-F1 0.254 | 164s *
+epoch   3 | train loss 0.9873 acc 0.346 | val loss 2.0786 acc 0.457 macro-F1 0.250 | 176s
+epoch   4 | train loss 0.9640 acc 0.370 | val loss 2.2591 acc 0.471 macro-F1 0.220 | 181s
+epoch   5 | train loss 0.9496 acc 0.370 | val loss 1.8113 acc 0.600 macro-F1 0.330 | 187s *
+epoch   6 | train loss 0.9447 acc 0.386 | val loss 2.1075 acc 0.421 macro-F1 0.234 | 195s
+epoch   7 | train loss 0.9361 acc 0.390 | val loss 1.8964 acc 0.588 macro-F1 0.312 | 185s
+epoch   8 | train loss 0.9337 acc 0.401 | val loss 1.8057 acc 0.582 macro-F1 0.307 | 188s
+epoch   9 | train loss 0.9288 acc 0.409 | val loss 1.6890 acc 0.595 macro-F1 0.335 | 189s *
+epoch  10 | train loss 0.9200 acc 0.398 | val loss 1.7363 acc 0.635 macro-F1 0.354 | 189s *
+epoch  11 | train loss 0.9171 acc 0.412 | val loss 1.6268 acc 0.665 macro-F1 0.376 | 184s *
+epoch  12 | train loss 0.9111 acc 0.411 | val loss 1.6480 acc 0.638 macro-F1 0.351 | 183s
+epoch  13 | train loss 0.9024 acc 0.407 | val loss 1.6070 acc 0.688 macro-F1 0.384 | 188s *
+epoch  14 | train loss 0.9000 acc 0.431 | val loss 1.6053 acc 0.680 macro-F1 0.416 | 190s *
+epoch  15 | train loss 0.8954 acc 0.418 | val loss 1.5573 acc 0.683 macro-F1 0.391 | 190s
+epoch  16 | train loss 0.8895 acc 0.414 | val loss 1.5379 acc 0.686 macro-F1 0.408 | 182s
+epoch  17 | train loss 0.8829 acc 0.412 | val loss 1.5651 acc 0.663 macro-F1 0.382 | 188s
+epoch  18 | train loss 0.8770 acc 0.434 | val loss 1.5260 acc 0.698 macro-F1 0.422 | 186s *
+epoch  19 | train loss 0.8718 acc 0.429 | val loss 1.5430 acc 0.706 macro-F1 0.432 | 181s *
+epoch  20 | train loss 0.8739 acc 0.407 | val loss 1.4812 acc 0.705 macro-F1 0.442 | 178s *
+epoch  21 | train loss 0.8681 acc 0.427 | val loss 1.5213 acc 0.691 macro-F1 0.436 | 187s
+epoch  22 | train loss 0.8588 acc 0.436 | val loss 1.4926 acc 0.696 macro-F1 0.442 | 183s *
+epoch  23 | train loss 0.8535 acc 0.433 | val loss 1.4625 acc 0.709 macro-F1 0.442 | 183s
+epoch  24 | train loss 0.8520 acc 0.428 | val loss 1.4703 acc 0.704 macro-F1 0.447 | 188s *
+epoch  25 | train loss 0.8493 acc 0.431 | val loss 1.4514 acc 0.712 macro-F1 0.455 | 182s *
+epoch  26 | train loss 0.8459 acc 0.436 | val loss 1.4629 acc 0.710 macro-F1 0.470 | 181s *
+epoch  27 | train loss 0.8404 acc 0.421 | val loss 1.4570 acc 0.714 macro-F1 0.461 | 181s
+epoch  28 | train loss 0.8409 acc 0.432 | val loss 1.4417 acc 0.715 macro-F1 0.456 | 181s
+epoch  29 | train loss 0.8422 acc 0.449 | val loss 1.4499 acc 0.712 macro-F1 0.458 | 180s
+epoch  30 | train loss 0.8349 acc 0.440 | val loss 1.4447 acc 0.712 macro-F1 0.459 | 185s
+best val macro-F1 0.4704 at epoch 26 -> C:\Users\tansb\Desktop\OpenMAP\outputs\cnn_s2\best.pt
+=== [2026-11-17 06:35:01] evaluate cnn_s2 (validation + test)
+=== [2026-11-17 06:36:57] train cnn_s3 (seed 3)
+model cnn: 4.98M trainable params | subset medium (16 classes) | amp torch.bfloat16
+smoke test OK: batch (32, 1, 128, 431) loss 1.2491 peak GPU mem 1.66 GB
+training cnn_s3: 19904 train tracks, batch 32, 622 steps/epoch, up to 30 epochs
+epoch   1 | train loss 1.0624 acc 0.303 | val loss 2.0067 acc 0.494 macro-F1 0.233 | 146s *
+epoch   2 | train loss 1.0018 acc 0.350 | val loss 1.9225 acc 0.535 macro-F1 0.280 | 158s *
+epoch   3 | train loss 0.9848 acc 0.362 | val loss 2.0136 acc 0.459 macro-F1 0.265 | 176s
+epoch   4 | train loss 0.9682 acc 0.354 | val loss 1.8400 acc 0.612 macro-F1 0.340 | 181s *
+epoch   5 | train loss 0.9557 acc 0.378 | val loss 2.1738 acc 0.420 macro-F1 0.259 | 181s
+epoch   6 | train loss 0.9450 acc 0.375 | val loss 1.6520 acc 0.631 macro-F1 0.355 | 180s *
+epoch   7 | train loss 0.9404 acc 0.389 | val loss 1.7807 acc 0.566 macro-F1 0.291 | 180s
+epoch   8 | train loss 0.9321 acc 0.388 | val loss 1.6830 acc 0.641 macro-F1 0.368 | 182s *
+epoch   9 | train loss 0.9259 acc 0.405 | val loss 1.7176 acc 0.592 macro-F1 0.343 | 185s
+epoch  10 | train loss 0.9190 acc 0.389 | val loss 1.6376 acc 0.678 macro-F1 0.412 | 190s *
+epoch  11 | train loss 0.9148 acc 0.410 | val loss 1.7456 acc 0.592 macro-F1 0.368 | 182s
+epoch  12 | train loss 0.9079 acc 0.406 | val loss 1.6275 acc 0.654 macro-F1 0.395 | 181s
+epoch  13 | train loss 0.9043 acc 0.407 | val loss 1.6391 acc 0.681 macro-F1 0.398 | 182s
+epoch  14 | train loss 0.9005 acc 0.417 | val loss 1.5873 acc 0.662 macro-F1 0.399 | 183s
+epoch  15 | train loss 0.8971 acc 0.421 | val loss 1.5563 acc 0.684 macro-F1 0.412 | 180s
+epoch  16 | train loss 0.8897 acc 0.404 | val loss 1.5749 acc 0.686 macro-F1 0.416 | 179s *
+epoch  17 | train loss 0.8825 acc 0.419 | val loss 1.5587 acc 0.685 macro-F1 0.395 | 176s
+epoch  18 | train loss 0.8816 acc 0.428 | val loss 1.5935 acc 0.697 macro-F1 0.410 | 180s
+epoch  19 | train loss 0.8711 acc 0.416 | val loss 1.5684 acc 0.659 macro-F1 0.423 | 183s *
+epoch  20 | train loss 0.8682 acc 0.430 | val loss 1.5163 acc 0.702 macro-F1 0.433 | 181s *
+epoch  21 | train loss 0.8618 acc 0.427 | val loss 1.4907 acc 0.698 macro-F1 0.439 | 183s *
+epoch  22 | train loss 0.8616 acc 0.433 | val loss 1.4844 acc 0.694 macro-F1 0.432 | 180s
+epoch  23 | train loss 0.8616 acc 0.431 | val loss 1.4988 acc 0.707 macro-F1 0.443 | 180s *
+epoch  24 | train loss 0.8500 acc 0.422 | val loss 1.4976 acc 0.699 macro-F1 0.433 | 185s
+epoch  25 | train loss 0.8516 acc 0.433 | val loss 1.5258 acc 0.696 macro-F1 0.435 | 180s
+epoch  26 | train loss 0.8422 acc 0.443 | val loss 1.4821 acc 0.713 macro-F1 0.451 | 177s *
+epoch  27 | train loss 0.8406 acc 0.425 | val loss 1.4907 acc 0.707 macro-F1 0.450 | 181s
+epoch  28 | train loss 0.8375 acc 0.434 | val loss 1.4912 acc 0.706 macro-F1 0.441 | 177s
+epoch  29 | train loss 0.8414 acc 0.443 | val loss 1.4721 acc 0.710 macro-F1 0.456 | 180s *
+epoch  30 | train loss 0.8395 acc 0.448 | val loss 1.4758 acc 0.710 macro-F1 0.454 | 184s
+best val macro-F1 0.4559 at epoch 29 -> C:\Users\tansb\Desktop\OpenMAP\outputs\cnn_s3\best.pt
+=== [2026-11-17 08:07:00] evaluate cnn_s3 (validation + test)
+=== [2026-11-17 08:08:55] CNN SEEDS DONE

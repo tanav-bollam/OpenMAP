@@ -1,0 +1,172 @@
+{
+  "acc": 0.6889580093312597,
+  "top3_acc": 0.8611975116640747,
+  "macro_f1": 0.5015318111110342,
+  "weighted_f1": 0.6799674748710378,
+  "run": "base_s1",
+  "model": "mert_head",
+  "split": "test",
+  "n_tracks": 2572,
+  "best_epoch": 21,
+  "per_genre": {
+    "Blues": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 8.0
+    },
+    "Classical": {
+      "precision": 0.8225806451612904,
+      "recall": 0.8225806451612904,
+      "f1-score": 0.8225806451612904,
+      "support": 62.0
+    },
+    "Country": {
+      "precision": 0.36363636363636365,
+      "recall": 0.4444444444444444,
+      "f1-score": 0.4,
+      "support": 18.0
+    },
+    "Easy Listening": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 6.0
+    },
+    "Electronic": {
+      "precision": 0.8278041074249605,
+      "recall": 0.8291139240506329,
+      "f1-score": 0.8284584980237154,
+      "support": 632.0
+    },
+    "Experimental": {
+      "precision": 0.4074074074074074,
+      "recall": 0.5866666666666667,
+      "f1-score": 0.4808743169398907,
+      "support": 225.0
+    },
+    "Folk": {
+      "precision": 0.33121019108280253,
+      "recall": 0.34210526315789475,
+      "f1-score": 0.3365695792880259,
+      "support": 152.0
+    },
+    "Hip-Hop": {
+      "precision": 0.7922077922077922,
+      "recall": 0.8318181818181818,
+      "f1-score": 0.811529933481153,
+      "support": 220.0
+    },
+    "Instrumental": {
+      "precision": 0.43564356435643564,
+      "recall": 0.25287356321839083,
+      "f1-score": 0.32,
+      "support": 174.0
+    },
+    "International": {
+      "precision": 0.7325581395348837,
+      "recall": 0.6176470588235294,
+      "f1-score": 0.6702127659574468,
+      "support": 102.0
+    },
+    "Jazz": {
+      "precision": 0.6842105263157895,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.6753246753246753,
+      "support": 39.0
+    },
+    "Old-Time / Historic": {
+      "precision": 0.9107142857142857,
+      "recall": 1.0,
+      "f1-score": 0.9532710280373832,
+      "support": 51.0
+    },
+    "Pop": {
+      "precision": 0.3023255813953488,
+      "recall": 0.2184873949579832,
+      "f1-score": 0.25365853658536586,
+      "support": 119.0
+    },
+    "Rock": {
+      "precision": 0.8094594594594594,
+      "recall": 0.8436619718309859,
+      "f1-score": 0.8262068965517242,
+      "support": 710.0
+    },
+    "Soul-RnB": {
+      "precision": 0.45454545454545453,
+      "recall": 0.11904761904761904,
+      "f1-score": 0.18867924528301888,
+      "support": 42.0
+    },
+    "Spoken": {
+      "precision": 0.34782608695652173,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.45714285714285713,
+      "support": 12.0
+    },
+    "accuracy": 0.6889580093312597,
+    "macro avg": {
+      "precision": 0.5138831003249247,
+      "recall": 0.5151112541569345,
+      "f1-score": 0.5015318111110342,
+      "support": 2572.0
+    },
+    "weighted avg": {
+      "precision": 0.6822026875971885,
+      "recall": 0.6889580093312597,
+      "f1-score": 0.6799674748710378,
+      "support": 2572.0
+    }
+  },
+  "top_confusions": [
+    {
+      "true": "Soul-RnB",
+      "pred": "Rock",
+      "rate": 0.714,
+      "count": 30
+    },
+    {
+      "true": "Easy Listening",
+      "pred": "Instrumental",
+      "rate": 0.667,
+      "count": 4
+    },
+    {
+      "true": "Blues",
+      "pred": "Experimental",
+      "rate": 0.625,
+      "count": 5
+    },
+    {
+      "true": "Country",
+      "pred": "Folk",
+      "rate": 0.333,
+      "count": 6
+    },
+    {
+      "true": "Spoken",
+      "pred": "Experimental",
+      "rate": 0.333,
+      "count": 4
+    },
+    {
+      "true": "Instrumental",
+      "pred": "Folk",
+      "rate": 0.299,
+      "count": 52
+    },
+    {
+      "true": "Folk",
+      "pred": "Experimental",
+      "rate": 0.257,
+      "count": 39
+    },
+    {
+      "true": "Blues",
+      "pred": "Rock",
+      "rate": 0.25,
+      "count": 2
+    }
+  ]
+}

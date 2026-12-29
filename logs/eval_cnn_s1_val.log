@@ -1,0 +1,24 @@
+cnn_s1 [validation] acc 0.7117 top3 0.8578 macro-F1 0.4640 weighted-F1 0.6959
+                     precision    recall  f1-score   support
+
+              Blues      0.000     0.000     0.000         8
+          Classical      0.760     0.919     0.832        62
+            Country      0.000     0.000     0.000        18
+     Easy Listening      0.000     0.000     0.000         2
+         Electronic      0.754     0.807     0.779       631
+       Experimental      0.579     0.569     0.574       225
+               Folk      0.608     0.757     0.674       152
+            Hip-Hop      0.761     0.782     0.771       220
+       Instrumental      0.442     0.405     0.422       131
+      International      0.559     0.696     0.620       102
+               Jazz      0.200     0.231     0.214        39
+Old-Time / Historic      0.867     0.765     0.812        51
+                Pop      0.086     0.025     0.038       122
+               Rock      0.866     0.861     0.863       711
+           Soul-RnB      0.400     0.111     0.174        18
+             Spoken      0.480     1.000     0.649        12
+
+           accuracy                          0.712      2504
+          macro avg      0.460     0.495     0.464      2504
+       weighted avg      0.686     0.712     0.696      2504
+

@@ -1,0 +1,2 @@
+epoch,train_loss,train_acc,val_loss,val_acc,val_top3,val_macro_f1,val_weighted_f1,lr,seconds
+1,1.852,0.35547,1.438,0.5375,0.815,0.5062,0.5062,2.9758e-08,75.446

@@ -1,0 +1,22 @@
+                     precision    recall  f1-score   support
+
+              Blues      0.182     0.500     0.267         8
+          Classical      0.933     0.903     0.918        62
+            Country      0.526     0.556     0.541        18
+     Easy Listening      0.001     1.000     0.002         2
+         Electronic      0.000     0.000     0.000       631
+       Experimental      0.769     0.044     0.084       225
+               Folk      0.800     0.500     0.615       152
+            Hip-Hop      0.972     0.159     0.273       220
+       Instrumental      0.250     0.008     0.015       131
+      International      0.803     0.480     0.601       102
+               Jazz      0.441     0.385     0.411        39
+Old-Time / Historic      0.951     0.765     0.848        51
+                Pop      0.000     0.000     0.000       122
+               Rock      0.000     0.000     0.000       711
+           Soul-RnB      0.136     0.167     0.150        18
+             Spoken      0.545     1.000     0.706        12
+
+           accuracy                          0.125      2504
+          macro avg      0.457     0.404     0.339      2504
+       weighted avg      0.306     0.125     0.150      2504

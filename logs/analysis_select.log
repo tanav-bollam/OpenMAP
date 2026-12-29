@@ -1,0 +1,16 @@
+=== sweep finished: 03:17:45
+=== CNN validation probs: exit 0
+VALIDATION macro-F1, mean ± std over seeds (rows: variant, columns: tau of prior correction)
+variant        seeds tau=0.0       tau=0.25      tau=0.5       tau=0.75      tau=1.0      
+base               5 0.542 ± 0.013 0.500 ± 0.009 0.349 ± 0.014 0.239 ± 0.019 0.154 ± 0.012
+noweight           5 0.496 ± 0.002 0.508 ± 0.003 0.521 ± 0.009 0.486 ± 0.021 0.341 ± 0.016
+inv                5 0.341 ± 0.006 0.235 ± 0.016 0.143 ± 0.020 0.040 ± 0.015 0.012 ± 0.004
+sampler_sqrt       5 0.539 ± 0.009 0.531 ± 0.010 0.490 ± 0.011 0.435 ± 0.008 0.335 ± 0.011
+sampler_inv        5 0.517 ± 0.006 0.490 ± 0.009 0.451 ± 0.006 0.405 ± 0.009 0.333 ± 0.009
+
+CNN (single seed) validation macro-F1 by tau: {'0.0': 0.463, '0.25': 0.442, '0.5': 0.253, '0.75': 0.16, '1.0': 0.091} -> best tau 0.0
+
+SELECTED for MERT: variant=base tau=0.0 (mean val macro-F1 0.542); baseline = base, tau=0.0 (0.542)
+NOTE: 25 configurations were compared on validation, so the winning validation score is optimistic; the test split has not been read.
+saved C:\Users\tansb\Desktop\OpenMAP\outputs\sweep\selection.json
+=== select stage done: 03:18:58

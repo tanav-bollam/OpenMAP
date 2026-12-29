@@ -95,37 +95,38 @@ python app/demo.py                                        # Music Genre Classifi
 
 ### Checking the reported numbers without retraining
 
-The source ZIP includes the small result files of every run in `outputs/<run>/` (`summary.json`,
+The repository includes the small result files of every run in `outputs/<run>/` (`summary.json`,
 `eval_test.json`, `eval_validation.json`, `metrics.csv`, classification reports, confusion matrices and
-`probs_test.npz` / `probs_validation.npz`, the per-track predicted probabilities), plus the small files
-the analysis needs from `data/` (`splits_medium.csv`, `genres_medium.json`, `mel_stats_medium.json`,
-`bad_tracks.txt`, `track_tags.csv`). The checkpoints of the other runs (`best.pt`, about 330 MB for each AST
-run), the audio, the caches and the MERT embeddings are not included. Seed means, paired bootstrap intervals and the
-imbalance-sweep tables can be recomputed from the saved predictions alone:
+`probs_test.npz` / `probs_validation.npz`, the per-track predicted probabilities), the training logs in `logs/`,
+plus the small files the analysis needs from `data/` (`splits_medium.csv`, `genres_medium.json`,
+`mel_stats_medium.json`, `bad_tracks.txt`, `track_tags.csv`). The model checkpoints (`best.pt`, about 330 MB for
+each AST run) and the MERT embeddings are too large for git and are attached to the GitHub Release
+`v1.0-checkpoints` (see below). The audio and the caches are not included; `DATA_REDOWNLOAD.md` explains how to
+get them again. Seed means, paired bootstrap intervals and the imbalance-sweep tables can be recomputed from the
+saved predictions alone:
 
 ```bash
 python src/analyze_sweep.py --stage final     # -> reports/imbalance_and_uncertainty.md
 ```
 
-`src/error_analysis.py` additionally needs the MERT embeddings (`data/embeddings_all.npy`, 1 GB) and the FMA
-metadata, so it requires the extraction step from the list above.
+`src/error_analysis.py` additionally needs the MERT embeddings (`data/embeddings_all.npy`, 1 GB, attached to the
+Release) and the FMA metadata (see `DATA_REDOWNLOAD.md`).
 
-### Running the demo from the submission ZIP
+### Running the demo without training
 
-The submission ZIP also contains the trained checkpoints of the three main models (the seed-42 runs
-`outputs/ast/best.pt`, `outputs/cnn/best.pt` and `outputs/mert/best.pt`, about 350 MB in total), so the demo
-runs without any training: install `requirements.txt`, then `python app/demo.py`. It picks the model with the
-best test macro-F1 (AST). On the first start, the AST demo downloads the pretrained AST model
-(`MIT/ast-finetuned-audioset-10-10-0.4593`) from Hugging Face, so it needs an internet connection once. The
-GitHub repository does not contain any checkpoints because of their size; there, the demo needs a model
-trained with the steps above.
+The GitHub Release `v1.0-checkpoints` has the trained checkpoints of every run as `<run>_best.pt`. For the demo
+only the seed-42 AST model is needed: download `ast_best.pt` from the Release and save it as
+`outputs/ast/best.pt`, then install `requirements.txt` and run `python app/demo.py`. The demo picks the run with
+the best test macro-F1 that has a checkpoint and an `eval_test.json` (AST). On the first start it downloads the
+pretrained AST model (`MIT/ast-finetuned-audioset-10-10-0.4593`) from Hugging Face, so it needs an internet
+connection once. Without any checkpoint the demo stops with a message asking for a trained model.
 
 ### Final report figures
 
 `final_report/make_figures.py` (data figures and `numbers.json`), `final_report/diagrams.py` (pipeline and
 architecture diagrams) and `final_report/build.py` (HTML to PDF) rebuild the course report from the saved
 results. They need the full `outputs/` and `data/` produced by the steps above (the UMAP figures also need the
-trained checkpoints and the MERT embeddings), so they are not runnable from the source ZIP alone.
+trained checkpoints and the MERT embeddings, both available from the Release).
 
 ## Design notes
 

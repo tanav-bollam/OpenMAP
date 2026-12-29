@@ -1,0 +1,14 @@
+{
+  "batch_size": 8,
+  "step_time_s": 0.6171278357505798,
+  "train_samples_per_s": 12.963278491999999,
+  "eval_windows_per_s": 44.722996624041166,
+  "peak_gpu_gb": 2.207466496,
+  "assumed_slowdown": 1.65,
+  "budget_hours": 3.0,
+  "epochs": 3,
+  "val_time_per_epoch_s": 277.1460084438324,
+  "full_epoch_train_time_s": 2533.4331913232804,
+  "chosen_train_fraction": 1.0,
+  "est_total_hours": 2.34214933313926
+}

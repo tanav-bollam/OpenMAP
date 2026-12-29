@@ -1,0 +1,51 @@
+--- README.md
+Traceback (most recent call last):
+  File "C:\Users\tansb\Desktop\OpenMAP\app\demo.py", line 155, in predict
+    probs, mel = pred(tmp)
+                 ^^^^^^^^^
+  File "C:\Users\tansb\Desktop\OpenMAP\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tansb\Desktop\OpenMAP\app\demo.py", line 72, in __call__
+    y, sr = audio.decode_any(path)
+            ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tansb\Desktop\OpenMAP\src\audio.py", line 59, in decode_any
+    raise RuntimeError(f"could not decode this audio file: {r.stderr.strip()[:300]}")
+RuntimeError: could not decode this audio file: [in#0 @ 00000142a7160fc0] Error opening input: Invalid data found when processing input
+Error opening input file C:\Users\tansb\AppData\Local\Temp\tmpvlq1b6jm.md.
+Error opening input files: Invalid data found when processing input
+
+--- README.md
+Traceback (most recent call last):
+  File "C:\Users\tansb\Desktop\OpenMAP\app\demo.py", line 155, in predict
+    probs, mel = pred(tmp)
+                 ^^^^^^^^^
+  File "C:\Users\tansb\Desktop\OpenMAP\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tansb\Desktop\OpenMAP\app\demo.py", line 72, in __call__
+    y, sr = audio.decode_any(path)
+            ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tansb\Desktop\OpenMAP\src\audio.py", line 59, in decode_any
+    raise RuntimeError(f"could not decode this audio file: {r.stderr.strip()[:300]}")
+RuntimeError: could not decode this audio file: [in#0 @ 000001bfe7ed0f80] Error opening input: Invalid data found when processing input
+Error opening input file C:\Users\tansb\AppData\Local\Temp\tmpyoz4rutp.md.
+Error opening input files: Invalid data found when processing input
+
+--- README.md
+Traceback (most recent call last):
+  File "C:\Users\tansb\Desktop\OpenMAP\app\demo.py", line 172, in predict
+    probs, mel = pred(tmp)
+                 ^^^^^^^^^
+  File "C:\Users\tansb\Desktop\OpenMAP\app\demo.py", line 78, in __call__
+    return self._predict(path)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tansb\Desktop\OpenMAP\app\demo.py", line 81, in _predict
+    y, sr = audio.decode_any(path)
+            ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tansb\Desktop\OpenMAP\src\audio.py", line 59, in decode_any
+    raise RuntimeError(f"could not decode this audio file: {r.stderr.strip()[:300]}")
+RuntimeError: could not decode this audio file: [in#0 @ 0000020c44562380] Error opening input: Invalid data found when processing input
+Error opening input file C:\Users\tansb\AppData\Local\Temp\tmp6_ms1_wy.md.
+Error opening input files: Invalid data found when processing input
+

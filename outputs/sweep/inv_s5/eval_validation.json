@@ -1,0 +1,172 @@
+{
+  "acc": 0.12020766773162939,
+  "top3_acc": 0.6793130990415336,
+  "macro_f1": 0.34410585898473117,
+  "weighted_f1": 0.15080549612861546,
+  "run": "inv_s5",
+  "model": "mert_head",
+  "split": "validation",
+  "n_tracks": 2504,
+  "best_epoch": 55,
+  "per_genre": {
+    "Blues": {
+      "precision": 0.23529411764705882,
+      "recall": 0.5,
+      "f1-score": 0.32,
+      "support": 8.0
+    },
+    "Classical": {
+      "precision": 0.9482758620689655,
+      "recall": 0.8870967741935484,
+      "f1-score": 0.9166666666666666,
+      "support": 62.0
+    },
+    "Country": {
+      "precision": 0.5263157894736842,
+      "recall": 0.5555555555555556,
+      "f1-score": 0.5405405405405406,
+      "support": 18.0
+    },
+    "Easy Listening": {
+      "precision": 0.0009532888465204957,
+      "recall": 1.0,
+      "f1-score": 0.0019047619047619048,
+      "support": 2.0
+    },
+    "Electronic": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 631.0
+    },
+    "Experimental": {
+      "precision": 0.7368421052631579,
+      "recall": 0.06222222222222222,
+      "f1-score": 0.11475409836065574,
+      "support": 225.0
+    },
+    "Folk": {
+      "precision": 0.8,
+      "recall": 0.3684210526315789,
+      "f1-score": 0.5045045045045045,
+      "support": 152.0
+    },
+    "Hip-Hop": {
+      "precision": 1.0,
+      "recall": 0.17727272727272728,
+      "f1-score": 0.30115830115830117,
+      "support": 220.0
+    },
+    "Instrumental": {
+      "precision": 0.3333333333333333,
+      "recall": 0.015267175572519083,
+      "f1-score": 0.029197080291970802,
+      "support": 131.0
+    },
+    "International": {
+      "precision": 0.8333333333333334,
+      "recall": 0.49019607843137253,
+      "f1-score": 0.6172839506172839,
+      "support": 102.0
+    },
+    "Jazz": {
+      "precision": 0.4666666666666667,
+      "recall": 0.358974358974359,
+      "f1-score": 0.4057971014492754,
+      "support": 39.0
+    },
+    "Old-Time / Historic": {
+      "precision": 0.975,
+      "recall": 0.7647058823529411,
+      "f1-score": 0.8571428571428571,
+      "support": 51.0
+    },
+    "Pop": {
+      "precision": 0.16666666666666666,
+      "recall": 0.00819672131147541,
+      "f1-score": 0.015625,
+      "support": 122.0
+    },
+    "Rock": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 711.0
+    },
+    "Soul-RnB": {
+      "precision": 0.14285714285714285,
+      "recall": 0.16666666666666666,
+      "f1-score": 0.15384615384615385,
+      "support": 18.0
+    },
+    "Spoken": {
+      "precision": 0.5714285714285714,
+      "recall": 1.0,
+      "f1-score": 0.7272727272727273,
+      "support": 12.0
+    },
+    "accuracy": 0.12020766773162939,
+    "macro avg": {
+      "precision": 0.48356042984906883,
+      "recall": 0.3971609509490604,
+      "f1-score": 0.34410585898473117,
+      "support": 2504.0
+    },
+    "weighted avg": {
+      "precision": 0.32104396656967,
+      "recall": 0.12020766773162939,
+      "f1-score": 0.15080549612861546,
+      "support": 2504.0
+    }
+  },
+  "top_confusions": [
+    {
+      "true": "Rock",
+      "pred": "Easy Listening",
+      "rate": 0.973,
+      "count": 692
+    },
+    {
+      "true": "Instrumental",
+      "pred": "Easy Listening",
+      "rate": 0.969,
+      "count": 127
+    },
+    {
+      "true": "Electronic",
+      "pred": "Easy Listening",
+      "rate": 0.967,
+      "count": 610
+    },
+    {
+      "true": "Pop",
+      "pred": "Easy Listening",
+      "rate": 0.934,
+      "count": 114
+    },
+    {
+      "true": "Experimental",
+      "pred": "Easy Listening",
+      "rate": 0.876,
+      "count": 197
+    },
+    {
+      "true": "Soul-RnB",
+      "pred": "Easy Listening",
+      "rate": 0.833,
+      "count": 15
+    },
+    {
+      "true": "Hip-Hop",
+      "pred": "Easy Listening",
+      "rate": 0.786,
+      "count": 173
+    },
+    {
+      "true": "Folk",
+      "pred": "Easy Listening",
+      "rate": 0.586,
+      "count": 89
+    }
+  ]
+}
